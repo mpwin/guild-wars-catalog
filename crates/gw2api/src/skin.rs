@@ -42,8 +42,8 @@ pub enum WeaponKind {
     Speargun,
     Staff,
     Sword,
-    Trident,
     Torch,
+    Trident,
     Warhorn,
 }
 
@@ -119,8 +119,8 @@ impl From<WeaponKind> for domain::skin::WeaponKind {
             WeaponKind::Speargun => Self::HarpoonGun,
             WeaponKind::Staff => Self::Staff,
             WeaponKind::Sword => Self::Sword,
-            WeaponKind::Trident => Self::Trident,
             WeaponKind::Torch => Self::Torch,
+            WeaponKind::Trident => Self::Trident,
             WeaponKind::Warhorn => Self::Warhorn,
         }
     }

@@ -73,6 +73,73 @@ pub enum WeightClass {
     Clothing,
 }
 
+pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
+    let id = domain::skin::SkinId::new(skin.id);
+    let name = domain::skin::SkinName::new(&skin.name).ok()?;
+    let kind = match skin.kind {
+        Kind::Weapon(details) => domain::skin::SkinKind::Weapon(details.kind.into()),
+        Kind::Armor(details) => {
+            domain::skin::SkinKind::Armor {
+                slot: details.kind.into(),
+                weight: weight(details.weight_class)?,
+            }
+        }
+        Kind::Back => domain::skin::SkinKind::Back,
+        Kind::Gathering => return None,
+    };
+
+    Some(domain::skin::Skin { id, name, kind })
+}
+
+fn weight(class: WeightClass) -> Option<domain::skin::ArmorWeight> {
+    match class {
+        WeightClass::Heavy => Some(domain::skin::ArmorWeight::Heavy),
+        WeightClass::Medium => Some(domain::skin::ArmorWeight::Medium),
+        WeightClass::Light => Some(domain::skin::ArmorWeight::Light),
+        WeightClass::Clothing => None,
+    }
+}
+
+impl From<WeaponKind> for domain::skin::WeaponKind {
+    fn from(kind: WeaponKind) -> Self {
+        match kind {
+            WeaponKind::Axe => Self::Axe,
+            WeaponKind::Dagger => Self::Dagger,
+            WeaponKind::Focus => Self::Focus,
+            WeaponKind::Greatsword => Self::Greatsword,
+            WeaponKind::Hammer => Self::Hammer,
+            WeaponKind::Longbow => Self::Longbow,
+            WeaponKind::Mace => Self::Mace,
+            WeaponKind::Pistol => Self::Pistol,
+            WeaponKind::Rifle => Self::Rifle,
+            WeaponKind::Scepter => Self::Scepter,
+            WeaponKind::Shield => Self::Shield,
+            WeaponKind::Shortbow => Self::ShortBow,
+            WeaponKind::Spear => Self::Spear,
+            WeaponKind::Speargun => Self::HarpoonGun,
+            WeaponKind::Staff => Self::Staff,
+            WeaponKind::Sword => Self::Sword,
+            WeaponKind::Trident => Self::Trident,
+            WeaponKind::Torch => Self::Torch,
+            WeaponKind::Warhorn => Self::Warhorn,
+        }
+    }
+}
+
+impl From<ArmorKind> for domain::skin::ArmorSlot {
+    fn from(kind: ArmorKind) -> Self {
+        match kind {
+            ArmorKind::Helm => Self::Head,
+            ArmorKind::HelmAquatic => Self::HeadAquatic,
+            ArmorKind::Shoulders => Self::Shoulder,
+            ArmorKind::Coat => Self::Chest,
+            ArmorKind::Gloves => Self::Hand,
+            ArmorKind::Leggings => Self::Leg,
+            ArmorKind::Boots => Self::Foot,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -227,4 +227,47 @@ mod tests {
         assert_eq!(skin.id, 6561);
         assert_eq!(skin.name, "The Ascension");
     }
+
+    #[test]
+    fn imports_a_weapon_skin() {
+        let skin = import(serde_json::from_str(ADAMANT_GUARD_GREATSWORD).unwrap()).unwrap();
+
+        assert_eq!(skin.id, domain::skin::SkinId::new(4308));
+        assert_eq!(skin.name.as_str(), "Adamant Guard Greatsword");
+        assert!(matches!(
+            skin.kind,
+            domain::skin::SkinKind::Weapon(domain::skin::WeaponKind::Greatsword)
+        ));
+    }
+
+    #[test]
+    fn imports_an_armor_skin() {
+        let skin = import(serde_json::from_str(DREADNOUGHT_HAUBERK).unwrap()).unwrap();
+
+        assert!(matches!(
+            skin.kind,
+            domain::skin::SkinKind::Armor {
+                slot: domain::skin::ArmorSlot::Chest,
+                weight: domain::skin::ArmorWeight::Heavy,
+            }
+        ));
+    }
+
+    #[test]
+    fn imports_a_back_skin() {
+        let skin = import(serde_json::from_str(THE_ASCENSION).unwrap()).unwrap();
+
+        assert!(matches!(skin.kind, domain::skin::SkinKind::Back));
+    }
+
+    #[test]
+    fn skips_a_nameless_skin() {
+        let skin = Skin {
+            id: 1,
+            name: String::from(""),
+            kind: Kind::Weapon(WeaponDetails { kind: WeaponKind::Greatsword }),
+        };
+
+        assert!(import(skin).is_none());
+    }
 }

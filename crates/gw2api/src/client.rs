@@ -1,3 +1,5 @@
+use serde::de::DeserializeOwned;
+
 const GW2_API_BASE_URL: &str = "https://api.guildwars2.com/v2";
 
 pub struct Client {
@@ -11,13 +13,11 @@ impl Client {
         Ok(Self { client })
     }
 
-    pub async fn get(&self, path: &str) -> reqwest::Result<String> {
+    pub async fn get<T: DeserializeOwned>(&self, path: &str) -> reqwest::Result<T> {
         self.client
             .get(format!("{GW2_API_BASE_URL}{path}"))
-            .send()
-            .await?
+            .send().await?
             .error_for_status()?
-            .text()
-            .await
+            .json().await
     }
 }

@@ -1,5 +1,7 @@
 use serde::Deserialize;
 
+use crate::client::Client;
+
 #[derive(Deserialize, Debug)]
 pub struct Skin {
     pub id: u32,
@@ -71,6 +73,22 @@ pub enum WeightClass {
     Medium,
     Light,
     Clothing,
+}
+
+impl Client {
+    pub async fn skin_ids(&self) -> reqwest::Result<Vec<u32>> {
+        self.get("/skins").await
+    }
+
+    pub async fn skins(&self, ids: &[u32]) -> reqwest::Result<Vec<Skin>> {
+        let ids = ids
+            .iter()
+            .map(u32::to_string)
+            .collect::<Vec<_>>()
+            .join(",");
+
+        self.get(&format!("/skins?ids={ids}")).await
+    }
 }
 
 pub fn import(skin: Skin) -> Option<domain::skin::Skin> {

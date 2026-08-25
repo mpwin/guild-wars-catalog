@@ -1,11 +1,35 @@
-use clap::Parser;
+mod fetch;
 
-#[derive(Parser, Debug)]
+use clap::{Parser, Subcommand};
+
+#[derive(Parser)]
 struct Args {
-    command: String,
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    Fetch {
+        #[command(subcommand)]
+        target: Target
+    },
+}
+
+#[derive(Subcommand)]
+enum Target {
+    Skins,
 }
 
 fn main() {
     let args = Args::parse();
-    println!("{:?}", args);
+
+    match args.command {
+        Command::Fetch { target } => match target {
+            Target::Skins => {
+                let stats = fetch::skins();
+                println!("fetched: {}, skipped: {}", stats.fetched, stats.skipped);
+            }
+        }
+    }
 }

@@ -1,0 +1,16 @@
+name: gwc
+
+services:
+  db:
+    image: "postgres:18"
+    environment:
+      POSTGRES_USER: gwc
+      POSTGRES_PASSWORD: gwc
+      POSTGRES_DB: gwc
+    ports:
+      - "5432:5432"
+    volumes:
+      - "pgdata:/var/lib/postgresql"
+
+volumes:
+  pgdata: {}

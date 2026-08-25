@@ -21,13 +21,14 @@ enum Target {
     Skins,
 }
 
-fn main() {
+#[tokio::main]
+async fn main() {
     let args = Args::parse();
 
     match args.command {
         Command::Fetch { target } => match target {
             Target::Skins => {
-                let stats = fetch::skins();
+                let stats = fetch::skins().await.unwrap();
                 println!("fetched: {}, skipped: {}", stats.fetched, stats.skipped);
             }
         }

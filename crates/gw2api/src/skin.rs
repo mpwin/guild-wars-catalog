@@ -1,4 +1,4 @@
-use serde::Deserialize;
+use serde::{Deserialize, de::IgnoredAny};
 
 use crate::client::Client;
 
@@ -17,7 +17,7 @@ pub enum Kind {
     Weapon(WeaponDetails),
     Armor(ArmorDetails),
     Back,
-    Gathering,
+    Gathering(IgnoredAny),
 }
 
 #[derive(Deserialize, Debug)]
@@ -103,7 +103,7 @@ pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
             }
         }
         Kind::Back => domain::skin::SkinKind::Back,
-        Kind::Gathering => return None,
+        Kind::Gathering(_) => return None,
     };
 
     Some(domain::skin::Skin { id, name, kind })

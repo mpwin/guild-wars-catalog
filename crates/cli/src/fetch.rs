@@ -2,25 +2,28 @@ use std::time::Duration;
 use tokio::time::sleep;
 
 use gw2api::client::Client;
+use storage::db::Db;
 
-pub async fn skins() -> anyhow::Result<SkinsFetched> {
-    let client = Client::new()?;
+pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<SkinsFetched> {
     let skin_ids = client.skin_ids().await?;
+    let mut fetched = 0;
+    let mut skipped = 0;
 
     for batch in skin_ids.chunks(200) {
-        let skins = client.skins(batch).await?;
-
-        for skin in skins {
-            println!("{:?}", skin);
+        for skin in client.skins(batch).await? {
+            match gw2api::skin::import(skin) {
+                Some(skin) => {
+                    db.save_skin(&skin).await?;
+                    fetched += 1;
+                },
+                None => skipped += 1,
+            }
         }
 
         sleep(Duration::from_secs(2)).await;
     }
 
-    Ok(SkinsFetched {
-        fetched: 0,
-        skipped: 0,
-    })
+    Ok(SkinsFetched { fetched, skipped })
 }
 
 pub struct SkinsFetched {

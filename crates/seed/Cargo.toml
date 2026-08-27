@@ -1,0 +1,9 @@
+[package]
+name = "seed"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.104"
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml_ng = "0.10.0"

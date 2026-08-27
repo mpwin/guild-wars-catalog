@@ -33,6 +33,7 @@ pub enum WeaponKind {
     Focus,
     Greatsword,
     Hammer,
+    LargeBundle,
     Longbow,
     Mace,
     Pistol,
@@ -40,11 +41,14 @@ pub enum WeaponKind {
     Scepter,
     Shield,
     Shortbow,
+    SmallBundle,
     Spear,
     Speargun,
     Staff,
     Sword,
     Torch,
+    Toy,
+    ToyTwoHanded,
     Trident,
     Warhorn,
 }
@@ -95,7 +99,9 @@ pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
     let id = domain::skin::SkinId::new(skin.id);
     let name = domain::skin::SkinName::new(&skin.name).ok()?;
     let kind = match skin.kind {
-        Kind::Weapon(details) => domain::skin::SkinKind::Weapon(details.kind.into()),
+        Kind::Weapon(details) => {
+            domain::skin::SkinKind::Weapon(weapon(details.kind)?)
+        }
         Kind::Armor(details) => {
             domain::skin::SkinKind::Armor {
                 slot: details.kind.into(),
@@ -109,38 +115,42 @@ pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
     Some(domain::skin::Skin { id, name, kind })
 }
 
+fn weapon(kind: WeaponKind) -> Option<domain::skin::WeaponKind> {
+    use domain::skin::WeaponKind as Domain;
+
+    match kind {
+        WeaponKind::Axe => Some(Domain::Axe),
+        WeaponKind::Dagger => Some(Domain::Dagger),
+        WeaponKind::Focus => Some(Domain::Focus),
+        WeaponKind::Greatsword => Some(Domain::Greatsword),
+        WeaponKind::Hammer => Some(Domain::Hammer),
+        WeaponKind::LargeBundle => None,
+        WeaponKind::Longbow => Some(Domain::Longbow),
+        WeaponKind::Mace => Some(Domain::Mace),
+        WeaponKind::Pistol => Some(Domain::Pistol),
+        WeaponKind::Rifle => Some(Domain::Rifle),
+        WeaponKind::Scepter => Some(Domain::Scepter),
+        WeaponKind::Shield => Some(Domain::Shield),
+        WeaponKind::Shortbow => Some(Domain::ShortBow),
+        WeaponKind::SmallBundle => None,
+        WeaponKind::Spear => Some(Domain::Spear),
+        WeaponKind::Speargun => Some(Domain::HarpoonGun),
+        WeaponKind::Staff => Some(Domain::Staff),
+        WeaponKind::Sword => Some(Domain::Sword),
+        WeaponKind::Torch => Some(Domain::Torch),
+        WeaponKind::Toy => None,
+        WeaponKind::ToyTwoHanded => None,
+        WeaponKind::Trident => Some(Domain::Trident),
+        WeaponKind::Warhorn => Some(Domain::Warhorn),
+    }
+}
+
 fn weight(class: WeightClass) -> Option<domain::skin::ArmorWeight> {
     match class {
         WeightClass::Heavy => Some(domain::skin::ArmorWeight::Heavy),
         WeightClass::Medium => Some(domain::skin::ArmorWeight::Medium),
         WeightClass::Light => Some(domain::skin::ArmorWeight::Light),
         WeightClass::Clothing => None,
-    }
-}
-
-impl From<WeaponKind> for domain::skin::WeaponKind {
-    fn from(kind: WeaponKind) -> Self {
-        match kind {
-            WeaponKind::Axe => Self::Axe,
-            WeaponKind::Dagger => Self::Dagger,
-            WeaponKind::Focus => Self::Focus,
-            WeaponKind::Greatsword => Self::Greatsword,
-            WeaponKind::Hammer => Self::Hammer,
-            WeaponKind::Longbow => Self::Longbow,
-            WeaponKind::Mace => Self::Mace,
-            WeaponKind::Pistol => Self::Pistol,
-            WeaponKind::Rifle => Self::Rifle,
-            WeaponKind::Scepter => Self::Scepter,
-            WeaponKind::Shield => Self::Shield,
-            WeaponKind::Shortbow => Self::ShortBow,
-            WeaponKind::Spear => Self::Spear,
-            WeaponKind::Speargun => Self::HarpoonGun,
-            WeaponKind::Staff => Self::Staff,
-            WeaponKind::Sword => Self::Sword,
-            WeaponKind::Torch => Self::Torch,
-            WeaponKind::Trident => Self::Trident,
-            WeaponKind::Warhorn => Self::Warhorn,
-        }
     }
 }
 

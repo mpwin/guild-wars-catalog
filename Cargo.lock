@@ -291,6 +291,7 @@ dependencies = [
  "clap",
  "dotenvy",
  "gw2api",
+ "seed",
  "storage",
  "tokio",
 ]

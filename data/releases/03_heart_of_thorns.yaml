@@ -1,0 +1,269 @@
+release:
+  name: Heart of Thorns
+  slug: heart-of-thorns
+  order: 3
+
+  skin_collections:
+    - name: Reclaimed Weapons
+      skin_ids:
+        - 5896 # Axe
+        - 5897 # Dagger
+        - 5940 # Focus
+        - 5941 # Greatsword
+        - 5917 # Hammer
+        - 5928 # Longbow
+        - 5892 # Mace
+        - 5908 # Pistol
+        - 5949 # Rifle
+        - 5938 # Scepter
+        - 5944 # Shield
+        - 5925 # Short Bow
+        - 5950 # Staff
+        - 5922 # Sword
+        - 5946 # Torch
+        - 5893 # Warhorn
+
+zones:
+  - name: Verdant Brink
+    slug: verdant-brink
+    order: 1
+
+    achievement_collections:
+      - name: Map
+        achievement_ids:
+          - 2631 # "Faren's Flyer" Strongbox
+          - 2249 # "Glory of Tyria" Strongbox
+          - 2505 # "Lethal Vantage" Strongbox
+          - 2552 # "Mellaggan's Valor" Strongbox
+          - 2624 # "Thunderbreaker" Strongbox
+          - 2573 # Bronzer
+          - 2460 # Bugs in the Branches: Gold
+          - 2435 # Bugs in the Branches: Silver
+          - 2304 # Caught 'Em All
+          - 2429 # Diarmid Dropper
+          - 2343 # Dive Master: Verdant Brink
+          - 2599 # Egg Run
+          - 2246 # Equitable Elector
+          - 2510 # Excellent Judge of Character
+          - 2369 # Father of Wyverns
+          - 2540 # Flying Circus: Gold
+          - 2558 # Flying Circus: Silver
+          - 2333 # Froglicker
+          - 2636 # Grassy Troll
+          - 2281 # Ground Pounder
+          - 2203 # Honorary Jaka Itzel
+          - 2489 # Jungle Totem Hunter
+          - 2352 # Lord of the Jungle
+          - 2423 # Mother of Wyverns
+          - 2543 # Ongoing Defense
+          - 2431 # Ordnance Corps Auxiliary
+          - 2257 # Pact Camper
+          - 2307 # Pale Reaver Believer
+          - 2541 # Patron of the Nobility
+          - 2165 # Raised the Bar
+          - 2499 # Salvage Pit: Gold
+          - 2494 # Salvage Pit: Silver
+          - 2276 # Shooting Gallery: Gold
+          - 2350 # Shooting Gallery: Silver
+          - 2532 # Skritt Salvager
+          - 2566 # Sky Commander
+          - 2211 # Sky Stalker
+          - 2157 # Tendril Torchers: Gold
+          - 2424 # Tendril Torchers: Silver
+          - 2294 # Tetrad Trouncer
+          - 2570 # The Most Dangerous Game
+          - 2563 # Wartime Sommelier
+
+    skin_collections:
+      - name: Bladed Armor
+        skin_ids:
+          - 6338 # Heavy  | Helm
+          - 6428 # Heavy  | Shoulders
+          - 6244 # Heavy  | Chest
+          - 6271 # Heavy  | Gloves
+          - 6262 # Heavy  | Leggings
+          - 6336 # Heavy  | Boots
+          - 6275 # Medium | Helm
+          - 6345 # Medium | Shoulders
+          - 6381 # Medium | Chest
+          - 6166 # Medium | Gloves
+          - 6229 # Medium | Leggings
+          - 6205 # Medium | Boots
+          - 6247 # Light  | Helm
+          - 6377 # Light  | Shoulders
+          - 6254 # Light  | Chest
+          - 6476 # Light  | Gloves
+          - 6378 # Light  | Leggings
+          - 6387 # Light  | Boots
+
+  - name: Auric Basin
+    slug: auric-basin
+    order: 2
+
+    achievement_collections:
+      - name: Map
+        achievement_ids:
+          - 2565 # "Endurance" Strongbox
+          - 2512 # "Obsidian Triumph" Strongbox
+          - 2583 # "Slice of Sky" Strongbox
+          - 2617 # "Straight and Narrow" Strongbox
+          - 2240 # "Vengeance Rising" Strongbox
+          - 2607 # A Fungus Among Us: Gold
+          - 2188 # A Fungus Among Us: Silver
+          - 2373 # A Study in Gold
+          - 2618 # Ba-Boom
+          - 2417 # Droppin' Bombs
+          - 2263 # Egg Bearer
+          - 2406 # Fallen Masks: Gold
+          - 2200 # Fallen Masks: Silver
+          - 2568 # Forgotten City Arches
+          - 2216 # Hidden Amphibian
+          - 2292 # Highest Gear
+          - 2614 # Invisible King
+          - 2594 # Mordrem Begone
+          - 2342 # Mushroom Power
+          - 2602 # No Mask Left Behind
+          - 2445 # On Wings of Gold: Gold
+          - 2252 # On Wings of Gold: Silver
+          - 2427 # Powered Up
+          - 2382 # Sanctum Scramble: Gold
+          - 2633 # Sanctum Scramble: Silver
+          - 2622 # Saving the City of Gold
+          - 2634 # Tarir Challenge Winner
+          - 2549 # Tarnished Traitor
+          - 2331 # The Floor Is Lava?: Gold
+          - 2484 # The Floor Is Lava?: Silver
+          - 2283 # The Golden Chicken
+          - 2574 # Treetop Retriever
+          - 2555 # Ultimate Challenge Winner
+          - 2194 # Vinetooth Hunter
+          - 2516 # Where Exalted Dare
+
+    skin_collections:
+      - name: Auric Weapons
+        skin_ids:
+          - 6153 # Axe
+          - 6322 # Dagger
+          - 6461 # Focus
+          - 6413 # Greatsword
+          - 6156 # Hammer
+          - 6172 # Longbow
+          - 6508 # Mace
+          - 6391 # Pistol
+          - 6208 # Rifle
+          - 6497 # Scepter
+          - 6415 # Shield
+          - 6366 # Short Bow
+          - 6318 # Staff
+          - 6167 # Sword
+          - 6258 # Torch
+          - 6502 # Warhorn
+
+  - name: Tangled Depths
+    slug: tangled-depths
+    order: 3
+
+    achievement_collections:
+      - name: Map
+        achievement_ids:
+          - 2365 # "Cryptonym" Strongbox
+          - 2446 # "Plains of Golghein" Strongbox
+          - 2210 # "Shard of Brilliance" Strongbox
+          - 2326 # "Sword of Smodur" Strongbox
+          - 2437 # "Whitebear's Pride II" Strongbox
+          - 2453 # Archeotech Adept
+          - 2546 # Beetle Feast: Gold
+          - 2526 # Beetle Feast: Silver
+          - 2576 # Chak Bait
+          - 2371 # Chak Crusher
+          - 2233 # Chak Egg Scrambler
+          - 2554 # Champion Chak Hunter
+          - 2172 # Cloak and Snagger
+          - 2386 # Crystallized Cache Seeker
+          - 2207 # Disco Dancing Delver
+          - 2436 # Dive Master: Chak Hive
+          - 2334 # Drone Race: Gold
+          - 2215 # Drone Race: Silver
+          - 2459 # Elusive Elemental Eliminator
+          - 2625 # Friend of the Frogs
+          - 2151 # Gerent Slayer
+          - 2465 # Haywire Punch-o-Matic Battle: Gold
+          - 2430 # Haywire Punch-o-Matic Battle: Silver
+          - 2613 # Honorary Ogre
+          - 2155 # Honorary Rata Novan
+          - 2579 # Lore Untangler
+          - 2603 # Lost Lab Locator
+          - 2286 # Master Mushroom Spelunker
+          - 2293 # Nuhoch Lane Defender
+          - 2323 # Ogre Airship Climber
+          - 2261 # Ogre Lane Defender
+          - 2615 # Potoni Masher
+          - 2321 # Pulse Room Glider
+          - 2310 # Rata Novus Lane Defender
+          - 2237 # Regurgicidal
+          - 2251 # Roost Rouster
+          - 2523 # SCAR Lane Defender
+          - 2299 # SCAR Supporter
+          - 2335 # Scrap Rifle Field Test: Gold
+          - 2230 # Scrap Rifle Field Test: Silver
+          - 2173 # The Ley-Line Run: Gold
+          - 2298 # The Ley-Line Run: Silver
+          - 2462 # The Longest Glide
+          - 2186 # Triple Mordrem Takedown
+
+    skin_collections:
+      - name: Chak Weapons
+        skin_ids:
+          - 6407 # Axe
+          - 6221 # Dagger
+          - 6209 # Focus
+          - 6191 # Greatsword
+          - 6181 # Hammer
+          - 6340 # Longbow
+          - 6435 # Mace
+          - 6430 # Pistol
+          - 6272 # Rifle
+          - 6437 # Scepter
+          - 6342 # Shield
+          - 6150 # Short Bow
+          - 6290 # Staff
+          - 6207 # Sword
+          - 6212 # Torch
+          - 6201 # Warhorn
+
+  - name: Dragon's Stand
+    slug: dragons-stand
+    order: 4
+
+    achievement_collections:
+      - name: Map
+        achievement_ids:
+          - 2538 # "Dragonrender" Strongbox
+          - 2515 # "Legacy of Owl" Strongbox
+          - 2214 # "Pride of Lion's Arch" Strongbox
+          - 2544 # "Scorchrazor II" Strongbox
+          - 2243 # "Unsolved Conundrum" Strongbox
+          - 2259 # Axemaster Hareth Slayer
+          - 2605 # Bat Wrangler
+          - 2198 # Blademaster Diarmid Slayer
+          - 2269 # Central Tower Taker
+          - 2175 # Dragon Bombardier
+          - 2265 # Dragon's Stand Overviewer
+          - 2275 # Enchanted Armor Wearer
+          - 2590 # Fire Jumper
+          - 2328 # Laser Lighter
+          - 2425 # Ley Line Glider
+          - 2496 # Mouth of Mordremoth Master
+          - 2553 # Mouth of Mordremoth Slayer
+          - 2414 # Munition Re-Upper
+          - 2347 # Mushroom Musterer
+          - 2376 # Northern Tower Taker
+          - 2160 # Pact Pilot Protector
+          - 2601 # Prismatic Percher
+          - 2256 # Prismatic Plunderer
+          - 2439 # Shooting Star
+          - 2575 # Southern Tower Taker
+          - 2224 # Stavemaster Adryn Slayer
+          - 2401 # Sum Viewer
+          - 2595 # Tamer of Wyverns
+          - 2387 # Wallowing Whiz

@@ -1,4 +1,5 @@
 mod fetch;
+mod load;
 
 use clap::{Parser, Subcommand};
 use gw2api::client::Client;
@@ -16,13 +17,13 @@ enum Command {
         #[command(subcommand)]
         target: Target
     },
+    Load,
 }
 
 #[derive(Subcommand)]
 enum Target {
     Skins,
 }
-
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     dotenvy::dotenv()?;
@@ -38,6 +39,9 @@ async fn main() -> anyhow::Result<()> {
                 let stats = fetch::skins(&client, &db).await?;
                 println!("fetched: {}, skipped: {}", stats.fetched, stats.skipped);
             }
+        }
+        Command::Load => {
+            load::all().await?;
         }
     }
 

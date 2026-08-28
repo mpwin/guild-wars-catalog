@@ -31,3 +31,9 @@ fn read(path: &Path) -> anyhow::Result<Release> {
     let yaml_doc: Document = serde_yaml_ng::from_str(&text)?;
     Ok(yaml_doc.release)
 }
+
+pub fn import(release: Release) -> Option<domain::release::Release> {
+    let name = domain::release::ReleaseName::new(&release.name).ok()?;
+    let slug = domain::release::ReleaseSlug::new(&release.slug).ok()?;
+    Some(domain::release::Release { name, slug })
+}

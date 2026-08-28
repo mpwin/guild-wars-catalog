@@ -1,3 +1,9 @@
+CREATE TABLE releases (
+    PRIMARY KEY (slug),
+    name TEXT NOT NULL,
+    slug TEXT NOT NULL
+);
+
 CREATE TABLE skins (
     PRIMARY KEY (id),
     id           BIGINT NOT NULL,

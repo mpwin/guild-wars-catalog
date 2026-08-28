@@ -41,7 +41,7 @@ async fn main() -> anyhow::Result<()> {
             }
         }
         Command::Load => {
-            load::all().await?;
+            load::all(&db).await?;
         }
     }
 

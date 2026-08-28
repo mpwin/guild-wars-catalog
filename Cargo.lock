@@ -1729,6 +1729,7 @@ name = "seed"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "domain",
  "serde",
  "serde_yaml_ng",
 ]

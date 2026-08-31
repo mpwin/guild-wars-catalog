@@ -1,33 +1,11 @@
 use thiserror::Error;
 
+use crate::Name;
+
 #[derive(Debug)]
 pub struct Release {
-    pub name: ReleaseName,
+    pub name: Name,
     pub slug: ReleaseSlug,
-}
-
-#[derive(Debug)]
-pub struct ReleaseName(String);
-
-impl ReleaseName {
-    pub fn new(name: &str) -> Result<Self, ReleaseNameError> {
-        let name = name.trim();
-
-        if name.is_empty() {
-            return Err(ReleaseNameError::Empty);
-        }
-        Ok(Self(name.to_owned()))
-    }
-
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
-
-#[derive(Error, Debug)]
-pub enum ReleaseNameError {
-    #[error("release name cannot be empty")]
-    Empty,
 }
 
 #[derive(Debug)]

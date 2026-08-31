@@ -97,7 +97,7 @@ impl Client {
 
 pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
     let id = domain::skin::SkinId::new(skin.id);
-    let name = domain::skin::SkinName::new(&skin.name).ok()?;
+    let name = domain::Name::new(&skin.name).ok()?;
     let kind = match skin.kind {
         Kind::Weapon(details) => {
             domain::skin::SkinKind::Weapon(weapon(details.kind)?)

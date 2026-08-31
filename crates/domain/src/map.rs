@@ -1,32 +1,10 @@
 use thiserror::Error;
 
+use crate::Name;
+
 pub struct Map {
-    pub name: MapName,
+    pub name: Name,
     pub slug: MapSlug,
-}
-
-#[derive(PartialEq, Debug)]
-pub struct MapName(String);
-
-impl MapName {
-    pub fn new(name: &str) -> Result<Self, MapNameError> {
-        let name = name.trim();
-
-        if name.is_empty() {
-            return Err(MapNameError::Empty);
-        }
-        Ok(Self(name.to_owned()))
-    }
-
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
-
-#[derive(Error, PartialEq, Debug)]
-pub enum MapNameError {
-    #[error("map name cannot be empty")]
-    Empty,
 }
 
 #[derive(PartialEq, Debug)]
@@ -65,11 +43,6 @@ pub enum MapSlugError {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn rejects_a_name_that_is_empty() {
-        assert_eq!(MapName::new(""), Err(MapNameError::Empty));
-    }
 
     #[test]
     fn rejects_a_slug_that_is_empty() {

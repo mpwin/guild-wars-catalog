@@ -7,9 +7,7 @@ pub struct Release {
 }
 
 pub fn import(release: Release) -> Option<domain::release::Release> {
-    use domain::release as domain;
-
-    let name = domain::ReleaseName::new(&release.name).ok()?;
-    let slug = domain::ReleaseSlug::new(&release.slug).ok()?;
-    Some(domain::Release { name, slug })
+    let name = domain::Name::new(&release.name).ok()?;
+    let slug = domain::release::ReleaseSlug::new(&release.slug).ok()?;
+    Some(domain::release::Release { name, slug })
 }

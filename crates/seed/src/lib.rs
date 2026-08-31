@@ -1,1 +1,33 @@
 pub mod release;
+
+use std::fs;
+use std::io;
+use std::path::Path;
+
+use anyhow::Context;
+use serde::Deserialize;
+
+use crate::release::Release;
+
+#[derive(Deserialize)]
+pub struct Document {
+    pub release: Release,
+}
+
+pub fn all(dir: &Path) -> anyhow::Result<Vec<Document>> {
+    let mut paths = fs::read_dir(dir)
+        .with_context(|| format!("reading {}", dir.display()))?
+        .map(|entry| entry.map(|entry| entry.path()))
+        .collect::<io::Result<Vec<_>>>()?;
+
+    paths.sort();
+    paths.iter().map(|path| read(path)).collect()
+}
+
+fn read(path: &Path) -> anyhow::Result<Document> {
+    let text: String = fs::read_to_string(path)
+        .with_context(|| format!("reading {}", path.display()))?;
+    let document: Document = serde_yaml_ng::from_str(&text)
+        .with_context(|| format!("parsing {}", path.display()))?;
+    Ok(document)
+}

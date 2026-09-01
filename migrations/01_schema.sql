@@ -1,13 +1,15 @@
-CREATE TABLE maps (
+CREATE TABLE releases (
     PRIMARY KEY (slug),
     name TEXT NOT NULL,
     slug TEXT NOT NULL
 );
 
-CREATE TABLE releases (
+CREATE TABLE maps (
     PRIMARY KEY (slug),
-    name TEXT NOT NULL,
-    slug TEXT NOT NULL
+    name         TEXT NOT NULL,
+    slug         TEXT NOT NULL,
+    release_slug TEXT NOT NULL
+                 REFERENCES releases (slug)
 );
 
 CREATE TABLE skins (

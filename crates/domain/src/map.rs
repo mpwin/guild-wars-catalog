@@ -1,8 +1,9 @@
-use crate::{slug, Name, SlugError};
+use crate::{release::ReleaseSlug, slug, Name, SlugError};
 
 pub struct Map {
     pub name: Name,
     pub slug: MapSlug,
+    pub release_slug: ReleaseSlug,
 }
 
 pub struct MapSlug(String);

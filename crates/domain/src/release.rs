@@ -5,6 +5,7 @@ pub struct Release {
     pub slug: ReleaseSlug,
 }
 
+#[derive(Clone)]
 pub struct ReleaseSlug(String);
 
 impl ReleaseSlug {

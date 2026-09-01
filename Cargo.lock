@@ -1732,6 +1732,7 @@ dependencies = [
  "domain",
  "serde",
  "serde_yaml_ng",
+ "thiserror",
 ]
 
 [[package]]

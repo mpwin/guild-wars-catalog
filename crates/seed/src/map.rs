@@ -1,6 +1,6 @@
+use domain::{map::MapSlug, release::ReleaseSlug, Name, NameError, SlugError};
 use serde::Deserialize;
-
-use domain::release::ReleaseSlug;
+use thiserror::Error;
 
 #[derive(Deserialize)]
 pub struct Map {
@@ -8,13 +8,21 @@ pub struct Map {
     pub slug: String,
 }
 
-pub fn import(map: Map, release_slug: &ReleaseSlug) -> Option<domain::map::Map> {
-    let name = domain::Name::new(&map.name).ok()?;
-    let slug = domain::map::MapSlug::new(&map.slug).ok()?;
+pub fn import(map: &Map, release_slug: &ReleaseSlug) -> Result<domain::map::Map, ImportError> {
+    let name = Name::new(&map.name)?;
+    let slug = MapSlug::new(&map.slug)?;
 
-    Some(domain::map::Map {
+    Ok(domain::map::Map {
         name,
         slug,
         release_slug: release_slug.clone(),
     })
+}
+
+#[derive(Error, Debug)]
+pub enum ImportError {
+    #[error(transparent)]
+    Name(#[from] NameError),
+    #[error(transparent)]
+    Slug(#[from] SlugError),
 }

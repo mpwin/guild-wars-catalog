@@ -9,6 +9,12 @@ pub async fn all(db: &Db) -> anyhow::Result<()> {
         if let Some(release) = seed::release::import(document.release) {
             db.save_release(&release).await?;
         }
+
+        for map in document.maps {
+            if let Some(map) = seed::map::import(map) {
+                println!("Map : {} ({})", map.name.as_str(), map.slug.as_str());
+            }
+        }
     }
     Ok(())
 }

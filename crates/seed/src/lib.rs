@@ -1,3 +1,4 @@
+pub mod map;
 pub mod release;
 
 use std::fs;
@@ -7,11 +8,13 @@ use std::path::Path;
 use anyhow::Context;
 use serde::Deserialize;
 
+use crate::map::Map;
 use crate::release::Release;
 
 #[derive(Deserialize)]
 pub struct Document {
     pub release: Release,
+    pub maps: Vec<Map>,
 }
 
 pub fn all(dir: &Path) -> anyhow::Result<Vec<Document>> {

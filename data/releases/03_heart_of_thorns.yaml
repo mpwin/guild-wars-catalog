@@ -23,7 +23,7 @@ release:
         - 5946 # Torch
         - 5893 # Warhorn
 
-zones:
+maps:
   - name: Verdant Brink
     slug: verdant-brink
     order: 1

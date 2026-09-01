@@ -8,6 +8,12 @@ impl Db {
             r#"
             INSERT INTO skins (id, name, kind, weapon_kind, armor_slot, armor_weight)
             VALUES ($1, $2, $3, $4, $5, $6)
+            ON CONFLICT (id) DO UPDATE
+            SET name = EXCLUDED.name,
+                kind = EXCLUDED.kind,
+                weapon_kind = EXCLUDED.weapon_kind,
+                armor_slot = EXCLUDED.armor_slot,
+                armor_weight = EXCLUDED.armor_weight
             "#,
             id(skin),
             name(skin),

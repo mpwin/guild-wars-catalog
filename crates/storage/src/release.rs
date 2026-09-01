@@ -8,6 +8,8 @@ impl Db {
             r#"
             INSERT INTO releases (name, slug)
             VALUES ($1, $2)
+            ON CONFLICT (slug) DO UPDATE
+            SET name = EXCLUDED.name
             "#,
             release.name.as_str(),
             release.slug.as_str(),

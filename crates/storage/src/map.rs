@@ -8,6 +8,8 @@ impl Db {
             r#"
             INSERT INTO maps (name, slug)
             VALUES ($1, $2)
+            ON CONFLICT (slug) DO UPDATE
+            SET name = EXCLUDED.name
             "#,
             map.name.as_str(),
             map.slug.as_str(),

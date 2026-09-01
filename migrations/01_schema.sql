@@ -1,3 +1,9 @@
+CREATE TABLE maps (
+    PRIMARY KEY (slug),
+    name TEXT NOT NULL,
+    slug TEXT NOT NULL
+);
+
 CREATE TABLE releases (
     PRIMARY KEY (slug),
     name TEXT NOT NULL,

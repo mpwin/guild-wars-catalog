@@ -13,6 +13,7 @@ pub async fn all(db: &Db) -> anyhow::Result<()> {
         for map in document.maps {
             if let Some(map) = seed::map::import(map) {
                 println!("Map : {} ({})", map.name.as_str(), map.slug.as_str());
+                db.save_map(&map).await?;
             }
         }
     }

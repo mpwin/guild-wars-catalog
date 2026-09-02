@@ -1,7 +1,6 @@
 release:
   name: Heart of Thorns
   slug: heart-of-thorns
-  order: 3
 
   skin_collections:
     - name: Reclaimed Weapons
@@ -26,7 +25,6 @@ release:
 maps:
   - name: Verdant Brink
     slug: verdant-brink
-    order: 1
 
     achievement_collections:
       - name: Map
@@ -98,7 +96,6 @@ maps:
 
   - name: Auric Basin
     slug: auric-basin
-    order: 2
 
     achievement_collections:
       - name: Map
@@ -161,7 +158,6 @@ maps:
 
   - name: Tangled Depths
     slug: tangled-depths
-    order: 3
 
     achievement_collections:
       - name: Map
@@ -233,7 +229,6 @@ maps:
 
   - name: Dragon's Stand
     slug: dragons-stand
-    order: 4
 
     achievement_collections:
       - name: Map

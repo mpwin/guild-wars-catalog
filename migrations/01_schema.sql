@@ -1,15 +1,21 @@
 CREATE TABLE releases (
     PRIMARY KEY (slug),
-    name TEXT NOT NULL,
-    slug TEXT NOT NULL
+    name     TEXT    NOT NULL,
+    slug     TEXT    NOT NULL,
+    position INTEGER NOT NULL,
+             CONSTRAINT releases_position_unique
+             UNIQUE (position)
 );
 
 CREATE TABLE maps (
     PRIMARY KEY (slug),
-    name         TEXT NOT NULL,
-    slug         TEXT NOT NULL,
-    release_slug TEXT NOT NULL
-                 REFERENCES releases (slug)
+    name         TEXT    NOT NULL,
+    slug         TEXT    NOT NULL,
+    release_slug TEXT    NOT NULL
+                 REFERENCES releases (slug),
+    position     INTEGER NOT NULL,
+                 CONSTRAINT maps_position_unique
+                 UNIQUE (release_slug, position)
 );
 
 CREATE TABLE skins (

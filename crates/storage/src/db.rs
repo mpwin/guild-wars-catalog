@@ -1,7 +1,8 @@
 use sqlx::PgPool;
 
+#[derive(Clone)]
 pub struct Db {
-    pub pool: PgPool,
+    pub(crate) pool: PgPool,
 }
 
 impl Db {

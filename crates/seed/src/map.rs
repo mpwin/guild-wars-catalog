@@ -1,12 +1,13 @@
 use domain::{map::MapSlug, Name};
 use serde::Deserialize;
 
-use crate::ImportError;
+use crate::{collection::Collection, ImportError};
 
 #[derive(Deserialize)]
 pub struct Map {
     pub name: String,
     pub slug: String,
+    pub collections: Vec<Collection>,
 }
 
 pub fn import_all(maps: &[Map]) -> Result<Vec<domain::map::Map>, ImportError> {

@@ -41,3 +41,31 @@ CREATE TABLE skins (
                                       AND armor_weight IS NULL
                        END)
 );
+
+CREATE TABLE collections (
+    PRIMARY KEY (id),
+    id           BIGINT GENERATED ALWAYS AS IDENTITY,
+    name         TEXT   NOT NULL,
+    owner_kind   TEXT   NOT NULL,
+                 CONSTRAINT owner_kind_valid
+                 CHECK(owner_kind IN ('Release', 'Map')),
+    release_slug TEXT   REFERENCES releases (slug),
+    map_slug     TEXT   REFERENCES maps (slug),
+                 CONSTRAINT owner_slug_match
+                 CHECK(CASE owner_kind
+                       WHEN 'Release' THEN release_slug IS NOT NULL
+                                       AND map_slug     IS NULL
+                       WHEN 'Map'     THEN release_slug IS NULL
+                                       AND map_slug     IS NOT NULL
+                       END)
+);
+
+CREATE TABLE collection_items (
+    PRIMARY KEY (collection_id, position),
+    collection_id BIGINT  NOT NULL
+                  REFERENCES collections (id),
+    position      INTEGER NOT NULL,
+    kind          TEXT    NOT NULL,
+    skin_id       BIGINT
+                  REFERENCES skins (id)
+);

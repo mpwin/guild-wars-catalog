@@ -1,8 +1,9 @@
-use crate::{slug, Name, SlugError};
+use crate::{map::Map, slug, Name, SlugError};
 
 pub struct Release {
     pub name: Name,
     pub slug: ReleaseSlug,
+    pub maps: Vec<Map>,
 }
 
 #[derive(Clone)]

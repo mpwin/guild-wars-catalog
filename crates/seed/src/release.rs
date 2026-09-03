@@ -1,6 +1,7 @@
-use domain::{release::ReleaseSlug, Name, NameError, SlugError};
+use domain::{release::ReleaseSlug, Name};
 use serde::Deserialize;
-use thiserror::Error;
+
+use crate::{map::{self, Map}, ImportError};
 
 #[derive(Deserialize)]
 pub struct Release {
@@ -8,16 +9,9 @@ pub struct Release {
     pub slug: String,
 }
 
-pub fn import(release: &Release) -> Result<domain::release::Release, ImportError> {
+pub fn import(release: &Release, maps: &[Map]) -> Result<domain::release::Release, ImportError> {
     let name = Name::new(&release.name)?;
     let slug = ReleaseSlug::new(&release.slug)?;
-    Ok(domain::release::Release { name, slug })
-}
-
-#[derive(Error, Debug)]
-pub enum ImportError {
-    #[error(transparent)]
-    Name(#[from] NameError),
-    #[error(transparent)]
-    Slug(#[from] SlugError),
+    let maps = map::import_all(maps)?;
+    Ok(domain::release::Release { name, slug, maps })
 }

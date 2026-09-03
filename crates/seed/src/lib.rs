@@ -6,7 +6,9 @@ use std::io;
 use std::path::Path;
 
 use anyhow::Context;
+use domain::{NameError, SlugError};
 use serde::Deserialize;
+use thiserror::Error;
 
 use crate::map::Map;
 use crate::release::Release;
@@ -33,4 +35,12 @@ fn read(path: &Path) -> anyhow::Result<Document> {
     let document: Document = serde_yaml_ng::from_str(&text)
         .with_context(|| format!("parsing {}", path.display()))?;
     Ok(document)
+}
+
+#[derive(Error, Debug)]
+pub enum ImportError {
+    #[error(transparent)]
+    Name(#[from] NameError),
+    #[error(transparent)]
+    Slug(#[from] SlugError),
 }

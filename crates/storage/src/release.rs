@@ -1,9 +1,12 @@
+use std::collections::HashMap;
+
 use domain::{
     release::{Release, ReleaseSlug},
+    map::Map,
     Name,
 };
 
-use crate::db::Db;
+use crate::{db::Db, map};
 
 impl Db {
     pub async fn releases(&self) -> sqlx::Result<Vec<Release>> {
@@ -18,10 +21,37 @@ impl Db {
         .fetch_all(&self.pool)
         .await?;
 
-        Ok(rows.into_iter().map(Release::from).collect())
-    }
+        let map_rows = sqlx::query_as!(
+            map::MapRow,
+            r#"
+            SELECT name, slug, release_slug
+            FROM maps
+            ORDER BY release_slug, position
+            "#,
+        )
+        .fetch_all(&self.pool)
+        .await?;
+
+        let mut maps_by_release: HashMap<String, Vec<Map>> = HashMap::new();
+        for row in map_rows {
+            maps_by_release
+                .entry(row.release_slug.clone())
+                .or_default()
+                .push(row.into());
+        }
+
+        let mut releases = Vec::with_capacity(rows.len());
+        for row in rows {
+            let maps = maps_by_release.remove(&row.slug).unwrap_or_default();
+            releases.push(row.into_release(maps));
+        }
+
+        Ok(releases)
+      }
 
     pub async fn save_release(&self, release: &Release, position: i32) -> sqlx::Result<()> {
+        let mut transaction = self.pool.begin().await?;
+
         sqlx::query!(
             r#"
             INSERT INTO releases (name, slug, position)
@@ -34,10 +64,14 @@ impl Db {
             release.slug.as_str(),
             position,
         )
-        .execute(&self.pool)
+        .execute(&mut *transaction)
         .await?;
 
-        Ok(())
+        for (position, map) in release.maps.iter().enumerate() {
+            map::save(&mut transaction, map, &release.slug, position as i32).await?;
+        }
+
+        transaction.commit().await
     }
 }
 
@@ -46,11 +80,10 @@ struct ReleaseRow {
     slug: String,
 }
 
-impl From<ReleaseRow> for Release {
-    // Panic on failure. Every write goes through the domain.
-    fn from(row: ReleaseRow) -> Self {
-        let name = Name::new(&row.name).expect("invalid release in database");
-        let slug = ReleaseSlug::new(&row.slug).expect("invalid release in database");
-        Self { name, slug }
+impl ReleaseRow {
+    fn into_release(self, maps: Vec<Map>) -> Release {
+        let name = Name::new(&self.name).expect("invalid release in database");
+        let slug = ReleaseSlug::new(&self.slug).expect("invalid release in database");
+        Release { name, slug, maps }
     }
 }

@@ -1,4 +1,4 @@
 pub mod db;
-mod map;
-mod release;
+pub mod map;
+pub mod release;
 mod skin;

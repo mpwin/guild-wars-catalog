@@ -1,53 +1,51 @@
 use std::collections::HashMap;
 
-use domain::{
-    release::{Release, ReleaseSlug},
-    map::Map,
-    Name,
-};
+use domain::release::Release;
+use serde::Serialize;
 
-use crate::{db::Db, map};
+use crate::{db::Db, map::{self, MapSummary}};
 
 impl Db {
-    pub async fn releases(&self) -> sqlx::Result<Vec<Release>> {
-        let rows = sqlx::query_as!(
-            ReleaseRow,
+    pub async fn releases(&self) -> sqlx::Result<Vec<ReleaseSummary>> {
+        let releases = sqlx::query!(
             r#"
-            SELECT name, slug
-            FROM releases
-            ORDER BY position
+            SELECT    name, slug
+            FROM      releases
+            ORDER BY  position
             "#,
         )
         .fetch_all(&self.pool)
         .await?;
 
-        let map_rows = sqlx::query_as!(
-            map::MapRow,
+        let maps = sqlx::query!(
             r#"
-            SELECT name, slug, release_slug
-            FROM maps
-            ORDER BY release_slug, position
+            SELECT    name, slug, release_slug
+            FROM      maps
+            ORDER BY  release_slug, position
             "#,
         )
         .fetch_all(&self.pool)
         .await?;
 
-        let mut maps_by_release: HashMap<String, Vec<Map>> = HashMap::new();
-        for row in map_rows {
+        let mut maps_by_release: HashMap<String, Vec<MapSummary>> = HashMap::new();
+        for map in maps {
             maps_by_release
-                .entry(row.release_slug.clone())
+                .entry(map.release_slug)
                 .or_default()
-                .push(row.into());
+                .push(MapSummary { name: map.name, slug: map.slug });
         }
 
-        let mut releases = Vec::with_capacity(rows.len());
-        for row in rows {
-            let maps = maps_by_release.remove(&row.slug).unwrap_or_default();
-            releases.push(row.into_release(maps));
-        }
+        let release_summaries: Vec<ReleaseSummary> = releases
+            .into_iter()
+            .map(|release| ReleaseSummary {
+                maps: maps_by_release.remove(&release.slug).unwrap_or_default(),
+                name: release.name,
+                slug: release.slug,
+            })
+            .collect();
 
-        Ok(releases)
-      }
+        Ok(release_summaries)
+    }
 
     pub async fn save_release(&self, release: &Release, position: i32) -> sqlx::Result<()> {
         let mut transaction = self.pool.begin().await?;
@@ -75,15 +73,9 @@ impl Db {
     }
 }
 
-struct ReleaseRow {
-    name: String,
-    slug: String,
-}
-
-impl ReleaseRow {
-    fn into_release(self, maps: Vec<Map>) -> Release {
-        let name = Name::new(&self.name).expect("invalid release in database");
-        let slug = ReleaseSlug::new(&self.slug).expect("invalid release in database");
-        Release { name, slug, maps }
-    }
+#[derive(Serialize)]
+pub struct ReleaseSummary {
+    pub name: String,
+    pub slug: String,
+    pub maps: Vec<MapSummary>,
 }

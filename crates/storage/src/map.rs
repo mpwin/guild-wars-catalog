@@ -1,4 +1,5 @@
-use domain::{map::{Map, MapSlug}, release::ReleaseSlug, Name};
+use domain::{map::Map, release::ReleaseSlug};
+use serde::Serialize;
 use sqlx::PgConnection;
 
 pub(crate) async fn save(
@@ -27,17 +28,8 @@ pub(crate) async fn save(
     Ok(())
 }
 
-pub(crate) struct MapRow {
+#[derive(Serialize)]
+pub struct MapSummary {
     pub name: String,
     pub slug: String,
-    pub release_slug: String,
-}
-
-impl From<MapRow> for Map {
-    // Panic on failure. Every write goes through the domain.
-    fn from(row: MapRow) -> Self {
-        let name = Name::new(&row.name).expect("invalid map name in database");
-        let slug = MapSlug::new(&row.slug).expect("invalid map slug in database");
-        Self { name, slug }
-    }
 }

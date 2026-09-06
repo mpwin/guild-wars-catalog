@@ -1828,7 +1828,6 @@ dependencies = [
  "axum",
  "domain",
  "dotenvy",
- "serde",
  "storage",
  "tokio",
 ]

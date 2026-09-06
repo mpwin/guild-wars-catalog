@@ -1,9 +1,9 @@
 mod release;
 
-use axum::{routing::get, Router};
+use axum::{Router, routing::get};
 use storage::db::Db;
 
-use crate::release::releases;
+use crate::release::{get_release, list_releases};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -14,7 +14,8 @@ async fn main() -> anyhow::Result<()> {
 
     let app = Router::new()
         .route("/api", get(root))
-        .route("/api/releases", get(releases))
+        .route("/api/releases", get(list_releases))
+        .route("/api/releases/{slug}", get(get_release))
         .with_state(db);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;

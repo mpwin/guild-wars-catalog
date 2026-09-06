@@ -3,7 +3,10 @@ use std::collections::HashMap;
 use domain::release::Release;
 use serde::Serialize;
 
-use crate::{db::Db, map::{self, MapSummary}};
+use crate::{
+    db::Db,
+    map::{self, MapSummary},
+};
 
 impl Db {
     pub async fn releases(&self) -> sqlx::Result<Vec<ReleaseSummary>> {
@@ -32,7 +35,10 @@ impl Db {
             maps_by_release
                 .entry(map.release_slug)
                 .or_default()
-                .push(MapSummary { name: map.name, slug: map.slug });
+                .push(MapSummary {
+                    name: map.name,
+                    slug: map.slug,
+                });
         }
 
         let release_summaries: Vec<ReleaseSummary> = releases
@@ -45,6 +51,42 @@ impl Db {
             .collect();
 
         Ok(release_summaries)
+    }
+
+    pub async fn release_details(&self, slug: &str) -> sqlx::Result<Option<ReleaseDetails>> {
+        let release = sqlx::query!(
+            r#"
+            SELECT  name
+            FROM    releases
+            WHERE   slug = $1
+            "#,
+            slug,
+        )
+        .fetch_optional(&self.pool)
+        .await?;
+
+        let Some(release) = release else {
+            return Ok(None);
+        };
+
+        let maps = sqlx::query_as!(
+            MapSummary,
+            r#"
+            SELECT    name, slug
+            FROM      maps
+            WHERE     release_slug = $1
+            ORDER BY  position
+            "#,
+            slug,
+        )
+        .fetch_all(&self.pool)
+        .await?;
+
+        Ok(Some(ReleaseDetails {
+            name: release.name,
+            slug: slug.to_owned(),
+            maps,
+        }))
     }
 
     pub async fn save_release(&self, release: &Release, position: i32) -> sqlx::Result<()> {
@@ -78,4 +120,12 @@ pub struct ReleaseSummary {
     pub name: String,
     pub slug: String,
     pub maps: Vec<MapSummary>,
+}
+
+#[derive(Serialize)]
+pub struct ReleaseDetails {
+    pub name: String,
+    pub slug: String,
+    pub maps: Vec<MapSummary>,
+    // TODO collections
 }

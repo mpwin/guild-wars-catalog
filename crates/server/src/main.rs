@@ -1,8 +1,10 @@
+mod map;
 mod release;
 
 use axum::{Router, routing::get};
 use storage::db::Db;
 
+use crate::map::get_map;
 use crate::release::{get_release, list_releases};
 
 #[tokio::main]
@@ -14,6 +16,7 @@ async fn main() -> anyhow::Result<()> {
 
     let app = Router::new()
         .route("/api", get(root))
+        .route("/api/maps/{slug}", get(get_map))
         .route("/api/releases", get(list_releases))
         .route("/api/releases/{slug}", get(get_release))
         .with_state(db);

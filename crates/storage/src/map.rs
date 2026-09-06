@@ -2,6 +2,32 @@ use domain::{map::Map, release::ReleaseSlug};
 use serde::Serialize;
 use sqlx::PgConnection;
 
+use crate::db::Db;
+
+impl Db {
+    pub async fn map_details(&self, slug: &str) -> sqlx::Result<Option<MapDetails>> {
+        let map = sqlx::query!(
+            r#"
+            SELECT  name
+            FROM    maps
+            WHERE   slug = $1
+            "#,
+            slug,
+        )
+        .fetch_optional(&self.pool)
+        .await?;
+
+        let Some(map) = map else {
+            return Ok(None);
+        };
+
+        Ok(Some(MapDetails {
+            name: map.name,
+            slug: slug.to_owned(),
+        }))
+    }
+}
+
 pub(crate) async fn save(
     conn: &mut PgConnection,
     map: &Map,
@@ -32,4 +58,11 @@ pub(crate) async fn save(
 pub struct MapSummary {
     pub name: String,
     pub slug: String,
+}
+
+#[derive(Serialize)]
+pub struct MapDetails {
+    pub name: String,
+    pub slug: String,
+    // TODO collections
 }

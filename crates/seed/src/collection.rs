@@ -1,4 +1,7 @@
+use domain::{Name, collection::CollectionItem, skin::SkinId};
 use serde::Deserialize;
+
+use crate::ImportError;
 
 #[derive(Deserialize)]
 pub struct Collection {
@@ -12,4 +15,24 @@ pub enum Item {
     // Achievement(u32),
     #[serde(rename = "skin")]
     Skin(u32),
+}
+
+pub(crate) fn import_all(
+    collections: &[Collection],
+) -> Result<Vec<domain::collection::Collection>, ImportError> {
+    collections.iter().map(import).collect()
+}
+
+fn import(collection: &Collection) -> Result<domain::collection::Collection, ImportError> {
+    let name = Name::new(&collection.name)?;
+    let items = collection.items.iter().map(CollectionItem::from).collect();
+    Ok(domain::collection::Collection { name, items })
+}
+
+impl From<&Item> for CollectionItem {
+    fn from(item: &Item) -> Self {
+        match item {
+            Item::Skin(id) => Self::Skin(SkinId::new(*id)),
+        }
+    }
 }

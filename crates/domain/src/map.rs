@@ -1,8 +1,9 @@
-use crate::{slug, Name, SlugError};
+use crate::{Name, SlugError, collection::Collection, slug};
 
 pub struct Map {
     pub name: Name,
     pub slug: MapSlug,
+    pub collections: Vec<Collection>,
 }
 
 pub struct MapSlug(String);

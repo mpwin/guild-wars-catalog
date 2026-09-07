@@ -1,7 +1,10 @@
-use domain::{map::MapSlug, Name};
+use domain::{Name, map::MapSlug};
 use serde::Deserialize;
 
-use crate::{collection::Collection, ImportError};
+use crate::{
+    ImportError,
+    collection::{self, Collection},
+};
 
 #[derive(Deserialize)]
 pub struct Map {
@@ -10,12 +13,18 @@ pub struct Map {
     pub collections: Vec<Collection>,
 }
 
-pub fn import_all(maps: &[Map]) -> Result<Vec<domain::map::Map>, ImportError> {
+pub(crate) fn import_all(maps: &[Map]) -> Result<Vec<domain::map::Map>, ImportError> {
     maps.iter().map(import).collect()
 }
 
 fn import(map: &Map) -> Result<domain::map::Map, ImportError> {
     let name = Name::new(&map.name)?;
     let slug = MapSlug::new(&map.slug)?;
-    Ok(domain::map::Map { name, slug })
+    let collections = collection::import_all(&map.collections)?;
+
+    Ok(domain::map::Map {
+        name,
+        slug,
+        collections,
+    })
 }

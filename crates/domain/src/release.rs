@@ -1,8 +1,9 @@
-use crate::{map::Map, slug, Name, SlugError};
+use crate::{Name, SlugError, collection::Collection, map::Map, slug};
 
 pub struct Release {
     pub name: Name,
     pub slug: ReleaseSlug,
+    pub collections: Vec<Collection>,
     pub maps: Vec<Map>,
 }
 

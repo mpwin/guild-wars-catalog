@@ -4,6 +4,7 @@ use domain::release::Release;
 use serde::Serialize;
 
 use crate::{
+    collection::{self, Owner},
     db::Db,
     map::{self, MapSummary},
 };
@@ -105,6 +106,13 @@ impl Db {
             position,
         )
         .execute(&mut *transaction)
+        .await?;
+
+        collection::save_all(
+            &mut transaction,
+            &release.collections,
+            Owner::Release(&release.slug),
+        )
         .await?;
 
         for (position, map) in release.maps.iter().enumerate() {

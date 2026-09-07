@@ -2,7 +2,7 @@ use domain::{map::Map, release::ReleaseSlug};
 use serde::Serialize;
 use sqlx::PgConnection;
 
-use crate::db::Db;
+use crate::{collection::{self, Owner}, db::Db};
 
 impl Db {
     pub async fn map_details(&self, slug: &str) -> sqlx::Result<Option<MapDetails>> {
@@ -29,7 +29,7 @@ impl Db {
 }
 
 pub(crate) async fn save(
-    conn: &mut PgConnection,
+    connection: &mut PgConnection,
     map: &Map,
     release_slug: &ReleaseSlug,
     position: i32,
@@ -48,7 +48,14 @@ pub(crate) async fn save(
         release_slug.as_str(),
         position,
     )
-    .execute(&mut *conn)
+    .execute(&mut *connection)
+    .await?;
+
+    collection::save_all(
+        &mut *connection,
+        &map.collections,
+        Owner::Map(&map.slug),
+    )
     .await?;
 
     Ok(())

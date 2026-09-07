@@ -1,3 +1,4 @@
+mod collection;
 pub mod db;
 pub mod map;
 pub mod release;

@@ -63,7 +63,8 @@ CREATE TABLE collections (
 CREATE TABLE collection_items (
     PRIMARY KEY (collection_id, position),
     collection_id BIGINT  NOT NULL
-                  REFERENCES collections (id),
+                  REFERENCES collections (id)
+                  ON DELETE CASCADE,
     position      INTEGER NOT NULL,
     kind          TEXT    NOT NULL,
     skin_id       BIGINT

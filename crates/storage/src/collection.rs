@@ -1,4 +1,8 @@
-use domain::{collection::Collection, map::MapSlug, release::ReleaseSlug};
+use domain::{
+    collection::{Collection, CollectionItem},
+    map::MapSlug,
+    release::ReleaseSlug,
+};
 use sqlx::PgConnection;
 
 pub(crate) async fn save_all(
@@ -29,19 +33,44 @@ async fn save(
     collection: &Collection,
     owner: &Owner<'_>,
 ) -> sqlx::Result<()> {
-    sqlx::query!(
+    let id = sqlx::query_scalar!(
         r#"
         INSERT INTO collections (name, owner_kind, release_slug, map_slug)
         VALUES ($1, $2, $3, $4)
+        RETURNING id
         "#,
         collection.name.as_str(),
         owner_kind(owner),
         release_slug(owner),
         map_slug(owner),
     )
-    .execute(&mut *connection)
+    .fetch_one(&mut *connection)
     .await?;
 
+    save_items(connection, &collection.items, id).await?;
+
+    Ok(())
+}
+
+async fn save_items(
+    connection: &mut PgConnection,
+    items: &[CollectionItem],
+    collection_id: i64,
+) -> sqlx::Result<()> {
+    for (position, item) in items.iter().enumerate() {
+        sqlx::query!(
+            r#"
+            INSERT INTO collection_items (collection_id, position, kind, skin_id)
+            VALUES ($1, $2, $3, $4)
+            "#,
+            collection_id,
+            position as i32,
+            item_kind(item),
+            skin_id(item),
+        )
+        .execute(&mut *connection)
+        .await?;
+    }
     Ok(())
 }
 
@@ -68,5 +97,17 @@ fn map_slug<'a>(owner: &Owner<'a>) -> Option<&'a str> {
     match owner {
         Owner::Release(_) => None,
         Owner::Map(slug) => Some(slug.as_str()),
+    }
+}
+
+fn item_kind(item: &CollectionItem) -> &'static str {
+    match item {
+        CollectionItem::Skin(_) => "Skin",
+    }
+}
+
+fn skin_id(item: &CollectionItem) -> i64 {
+    match item {
+        CollectionItem::Skin(id) => i64::from(id.get()),
     }
 }

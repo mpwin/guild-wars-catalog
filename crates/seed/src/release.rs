@@ -1,7 +1,7 @@
-use domain::{release::ReleaseSlug, Name};
+use domain::{Name, release::ReleaseSlug};
 use serde::Deserialize;
 
-use crate::{collection::Collection, map::{self, Map}, ImportError};
+use crate::{Document, ImportError, collection::Collection, map};
 
 #[derive(Deserialize)]
 pub struct Release {
@@ -10,9 +10,9 @@ pub struct Release {
     pub collections: Vec<Collection>,
 }
 
-pub fn import(release: &Release, maps: &[Map]) -> Result<domain::release::Release, ImportError> {
-    let name = Name::new(&release.name)?;
-    let slug = ReleaseSlug::new(&release.slug)?;
-    let maps = map::import_all(maps)?;
+pub fn import(document: &Document) -> Result<domain::release::Release, ImportError> {
+    let name = Name::new(&document.release.name)?;
+    let slug = ReleaseSlug::new(&document.release.slug)?;
+    let maps = map::import_all(&document.maps)?;
     Ok(domain::release::Release { name, slug, maps })
 }

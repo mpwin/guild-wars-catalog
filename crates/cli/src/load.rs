@@ -8,8 +8,8 @@ const DATA_DIR: &str = "data/releases";
 pub async fn all(db: &Db) -> anyhow::Result<()> {
     let documents = seed::all(Path::new(DATA_DIR))?;
 
-    for (position, document) in documents.into_iter().enumerate() {
-        let release = seed::release::import(&document.release, &document.maps)
+    for (position, document) in documents.iter().enumerate() {
+        let release = seed::release::import(document)
             .with_context(|| format!("importing release {}", document.release.name))?;
         db.save_release(&release, position as i32).await?;
     }

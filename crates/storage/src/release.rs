@@ -115,9 +115,7 @@ impl Db {
         )
         .await?;
 
-        for (position, map) in release.maps.iter().enumerate() {
-            map::save(&mut transaction, map, &release.slug, position as i32).await?;
-        }
+        map::save_all(&mut transaction, &release.maps, &release.slug).await?;
 
         transaction.commit().await
     }

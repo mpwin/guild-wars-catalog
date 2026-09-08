@@ -67,6 +67,12 @@ CREATE TABLE collection_items (
                   ON DELETE CASCADE,
     position      INTEGER NOT NULL,
     kind          TEXT    NOT NULL,
+                  CONSTRAINT kind_valid
+                  CHECK(kind IN ('Skin')),
     skin_id       BIGINT
-                  REFERENCES skins (id)
+                  REFERENCES skins (id),
+                  CONSTRAINT kind_details_match
+                  CHECK(CASE kind
+                        WHEN 'Skin' THEN skin_id IS NOT NULL
+                        END)
 );

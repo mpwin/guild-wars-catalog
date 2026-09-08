@@ -4,7 +4,7 @@ use domain::release::Release;
 use serde::Serialize;
 
 use crate::{
-    collection::{self, Owner},
+    collection::{self, CollectionDetails, Owner},
     db::Db,
     map::{self, MapSummary},
 };
@@ -70,6 +70,8 @@ impl Db {
             return Ok(None);
         };
 
+        let collections = collection::for_release(&self.pool, slug).await?;
+
         let maps = sqlx::query_as!(
             MapSummary,
             r#"
@@ -86,6 +88,7 @@ impl Db {
         Ok(Some(ReleaseDetails {
             name: release.name,
             slug: slug.to_owned(),
+            collections,
             maps,
         }))
     }
@@ -132,6 +135,6 @@ pub struct ReleaseSummary {
 pub struct ReleaseDetails {
     pub name: String,
     pub slug: String,
+    pub collections: Vec<CollectionDetails>,
     pub maps: Vec<MapSummary>,
-    // TODO collections
 }

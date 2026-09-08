@@ -3,7 +3,89 @@ use domain::{
     map::MapSlug,
     release::ReleaseSlug,
 };
-use sqlx::PgConnection;
+use serde::Serialize;
+use sqlx::{PgConnection, PgPool};
+
+pub(crate) async fn for_release(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<CollectionDetails>> {
+    let rows = sqlx::query_as!(
+        CollectionRow,
+        r#"
+        SELECT  id, name
+        FROM    collections
+        WHERE   release_slug = $1
+        "#,
+        slug,
+    )
+    .fetch_all(pool)
+    .await?;
+
+    with_items(pool, rows).await
+}
+
+pub(crate) async fn for_map(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<CollectionDetails>> {
+    let rows = sqlx::query_as!(
+        CollectionRow,
+        r#"
+        SELECT  id, name
+        FROM    collections
+        WHERE   map_slug = $1
+        "#,
+        slug,
+    )
+    .fetch_all(pool)
+    .await?;
+
+    with_items(pool, rows).await
+}
+
+async fn with_items(
+    pool: &PgPool,
+    rows: Vec<CollectionRow>,
+) -> sqlx::Result<Vec<CollectionDetails>> {
+    let mut collections = Vec::with_capacity(rows.len());
+    for row in rows {
+        let items = items_for_collection(pool, row.id).await?;
+        collections.push(CollectionDetails {
+            name: row.name,
+            items: items,
+        });
+    }
+    Ok(collections)
+}
+
+async fn items_for_collection(
+    pool: &PgPool,
+    collection_id: i64,
+) -> sqlx::Result<Vec<CollectionItemDetails>> {
+    let items = sqlx::query!(
+        r#"
+        SELECT    collection_items.kind,
+                  collection_items.skin_id,
+                  skins.name AS "skin_name!"
+        FROM      collection_items
+        JOIN      skins
+                  ON skins.id = collection_items.skin_id
+        WHERE     collection_items.collection_id = $1
+        ORDER BY  collection_items.position
+        "#,
+        collection_id,
+    )
+    .fetch_all(pool)
+    .await?;
+
+    let items = items
+        .into_iter()
+        .map(|item| match item.kind.as_str() {
+            "Skin" => CollectionItemDetails::Skin {
+                id: item.skin_id.expect("skin_id must be present when kind is Skin"),
+                name: item.skin_name,
+            },
+            kind => panic!("collection_items.kind holds an unknown value: {kind}"),
+        })
+        .collect();
+
+    Ok(items)
+}
 
 pub(crate) async fn save_all(
     connection: &mut PgConnection,
@@ -72,6 +154,22 @@ async fn save_items(
         .await?;
     }
     Ok(())
+}
+
+#[derive(Serialize)]
+pub struct CollectionDetails {
+    pub name: String,
+    pub items: Vec<CollectionItemDetails>,
+}
+
+#[derive(Serialize)]
+pub enum CollectionItemDetails {
+    Skin { id: i64, name: String },
+}
+
+struct CollectionRow {
+    id: i64,
+    name: String,
 }
 
 pub(crate) enum Owner<'a> {

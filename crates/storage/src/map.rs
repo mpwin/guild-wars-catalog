@@ -3,7 +3,7 @@ use serde::Serialize;
 use sqlx::PgConnection;
 
 use crate::{
-    collection::{self, Owner},
+    collection::{self, CollectionDetails, Owner},
     db::Db,
 };
 
@@ -24,9 +24,12 @@ impl Db {
             return Ok(None);
         };
 
+        let collections = collection::for_map(&self.pool, slug).await?;
+
         Ok(Some(MapDetails {
             name: map.name,
             slug: slug.to_owned(),
+            collections,
         }))
     }
 }
@@ -80,5 +83,5 @@ pub struct MapSummary {
 pub struct MapDetails {
     pub name: String,
     pub slug: String,
-    // TODO collections
+    pub collections: Vec<CollectionDetails>,
 }

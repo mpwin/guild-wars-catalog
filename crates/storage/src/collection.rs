@@ -200,12 +200,15 @@ fn map_slug<'a>(owner: &Owner<'a>) -> Option<&'a str> {
 
 fn item_kind(item: &CollectionItem) -> &'static str {
     match item {
+        CollectionItem::Achievement(_) => "Achievement",
         CollectionItem::Skin(_) => "Skin",
     }
 }
 
-fn skin_id(item: &CollectionItem) -> i64 {
-    match item {
-        CollectionItem::Skin(id) => i64::from(id.get()),
+fn skin_id(item: &CollectionItem) -> Option<i64> {
+    if let CollectionItem::Skin(id) = item {
+        Some(i64::from(id.get()))
+    } else {
+        None
     }
 }

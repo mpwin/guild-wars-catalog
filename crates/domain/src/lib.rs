@@ -1,3 +1,4 @@
+pub mod achievement;
 pub mod collection;
 pub mod map;
 mod name;

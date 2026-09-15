@@ -1,7 +1,17 @@
+import { useEffect, useState } from 'react';
+
 export function Sidebar() {
+  const [navData, setNavData] = useState<ReleaseSummary[]>([]);
+
+  useEffect(() => {
+    fetch('/api/releases')
+      .then(response => response.json() as Promise<ReleaseSummary[]>)
+      .then(data => setNavData(data));
+  }, []);
+
   return (
     <nav>
-      {releases.map((release) => (
+      {navData.map((release) => (
         <ul key={release.slug}>
           <li>{release.name}</li>
           {release.maps.map((map) => (
@@ -10,29 +20,16 @@ export function Sidebar() {
         </ul>
       ))}
     </nav>
-  )
-}
+  );
+};
 
-type Release = {
-  name: string
-  slug: string
-  maps: Map[]
-}
+type ReleaseSummary = {
+  name: string,
+  slug: string,
+  maps: MapSummary[],
+};
 
-type Map = {
-  name: string
-  slug: string
-}
-
-const releases: Release[] = [
-  {
-    name: "Heart of Thorns",
-    slug: "heart-of-thorns",
-    maps: [
-      { name: "Verdant Brink", slug: "verdant-brink" },
-      { name: "Auric Basin", slug: "auric-basin" },
-      { name: "Tangled Depths", slug: "tangled-depths" },
-      { name: "Dragon's Stand", slug: "dragons-stand" },
-    ],
-  },
-]
+type MapSummary = {
+  name: string,
+  slug: string,
+};

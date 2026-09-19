@@ -15,15 +15,17 @@ struct Args {
 enum Command {
     Fetch {
         #[command(subcommand)]
-        target: Target
+        target: Target,
     },
     Load,
 }
 
 #[derive(Subcommand)]
 enum Target {
+    Achievements,
     Skins,
 }
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     dotenvy::dotenv()?;
@@ -35,11 +37,15 @@ async fn main() -> anyhow::Result<()> {
 
     match args.command {
         Command::Fetch { target } => match target {
+            Target::Achievements => {
+                let stats = fetch::achievements(&client).await?;
+                println!("fetched: {}, skipped: {}", stats.fetched, stats.skipped);
+            }
             Target::Skins => {
                 let stats = fetch::skins(&client, &db).await?;
                 println!("fetched: {}, skipped: {}", stats.fetched, stats.skipped);
             }
-        }
+        },
         Command::Load => {
             load::all(&db).await?;
         }

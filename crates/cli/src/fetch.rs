@@ -4,9 +4,9 @@ use tokio::time::sleep;
 use gw2api::client::Client;
 use storage::db::Db;
 
-pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<AchievementsFetched> {
+pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
     let ids = client.achievement_ids().await?;
-    let mut fetched = 0;
+    let mut saved = 0;
     let mut skipped = 0;
 
     for batch in ids.chunks(200) {
@@ -14,24 +14,19 @@ pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<Achievemen
             match gw2api::achievement::import(achievement) {
                 Some(achievement) => {
                     db.save_achievement(&achievement).await?;
-                    fetched += 1;
+                    saved += 1;
                 }
                 None => skipped += 1,
             }
         }
         sleep(Duration::from_secs(2)).await;
     }
-    Ok(AchievementsFetched { fetched, skipped })
+    Ok(Fetched { saved, skipped })
 }
 
-pub struct AchievementsFetched {
-    pub fetched: u32,
-    pub skipped: u32,
-}
-
-pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<SkinsFetched> {
+pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
     let skin_ids = client.skin_ids().await?;
-    let mut fetched = 0;
+    let mut saved = 0;
     let mut skipped = 0;
 
     for batch in skin_ids.chunks(200) {
@@ -39,19 +34,17 @@ pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<SkinsFetched> {
             match gw2api::skin::import(skin) {
                 Some(skin) => {
                     db.save_skin(&skin).await?;
-                    fetched += 1;
+                    saved += 1;
                 }
                 None => skipped += 1,
             }
         }
-
         sleep(Duration::from_secs(2)).await;
     }
-
-    Ok(SkinsFetched { fetched, skipped })
+    Ok(Fetched { saved, skipped })
 }
 
-pub struct SkinsFetched {
-    pub fetched: u32,
+pub struct Fetched {
+    pub saved: u32,
     pub skipped: u32,
 }

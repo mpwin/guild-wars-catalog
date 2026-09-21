@@ -25,50 +25,50 @@ maps:
   - name: Verdant Brink
     slug: verdant-brink
     collections:
-      # - name: Map
-      #   items:
-      #     - !achv 2631 # "Faren's Flyer" Strongbox
-      #     - !achv 2249 # "Glory of Tyria" Strongbox
-      #     - !achv 2505 # "Lethal Vantage" Strongbox
-      #     - !achv 2552 # "Mellaggan's Valor" Strongbox
-      #     - !achv 2624 # "Thunderbreaker" Strongbox
-      #     - !achv 2573 # Bronzer
-      #     - !achv 2460 # Bugs in the Branches: Gold
-      #     - !achv 2435 # Bugs in the Branches: Silver
-      #     - !achv 2304 # Caught 'Em All
-      #     - !achv 2429 # Diarmid Dropper
-      #     - !achv 2343 # Dive Master: Verdant Brink
-      #     - !achv 2599 # Egg Run
-      #     - !achv 2246 # Equitable Elector
-      #     - !achv 2510 # Excellent Judge of Character
-      #     - !achv 2369 # Father of Wyverns
-      #     - !achv 2540 # Flying Circus: Gold
-      #     - !achv 2558 # Flying Circus: Silver
-      #     - !achv 2333 # Froglicker
-      #     - !achv 2636 # Grassy Troll
-      #     - !achv 2281 # Ground Pounder
-      #     - !achv 2203 # Honorary Jaka Itzel
-      #     - !achv 2489 # Jungle Totem Hunter
-      #     - !achv 2352 # Lord of the Jungle
-      #     - !achv 2423 # Mother of Wyverns
-      #     - !achv 2543 # Ongoing Defense
-      #     - !achv 2431 # Ordnance Corps Auxiliary
-      #     - !achv 2257 # Pact Camper
-      #     - !achv 2307 # Pale Reaver Believer
-      #     - !achv 2541 # Patron of the Nobility
-      #     - !achv 2165 # Raised the Bar
-      #     - !achv 2499 # Salvage Pit: Gold
-      #     - !achv 2494 # Salvage Pit: Silver
-      #     - !achv 2276 # Shooting Gallery: Gold
-      #     - !achv 2350 # Shooting Gallery: Silver
-      #     - !achv 2532 # Skritt Salvager
-      #     - !achv 2566 # Sky Commander
-      #     - !achv 2211 # Sky Stalker
-      #     - !achv 2157 # Tendril Torchers: Gold
-      #     - !achv 2424 # Tendril Torchers: Silver
-      #     - !achv 2294 # Tetrad Trouncer
-      #     - !achv 2570 # The Most Dangerous Game
-      #     - !achv 2563 # Wartime Sommelier
+      - name: Map Achievements
+        items:
+          - !achv 2631 # "Faren's Flyer" Strongbox
+          - !achv 2249 # "Glory of Tyria" Strongbox
+          - !achv 2505 # "Lethal Vantage" Strongbox
+          - !achv 2552 # "Mellaggan's Valor" Strongbox
+          - !achv 2624 # "Thunderbreaker" Strongbox
+          - !achv 2573 # Bronzer
+          - !achv 2460 # Bugs in the Branches: Gold
+          - !achv 2435 # Bugs in the Branches: Silver
+          - !achv 2304 # Caught 'Em All
+          - !achv 2429 # Diarmid Dropper
+          - !achv 2343 # Dive Master: Verdant Brink
+          - !achv 2599 # Egg Run
+          - !achv 2246 # Equitable Elector
+          - !achv 2510 # Excellent Judge of Character
+          - !achv 2369 # Father of Wyverns
+          - !achv 2540 # Flying Circus: Gold
+          - !achv 2558 # Flying Circus: Silver
+          - !achv 2333 # Froglicker
+          - !achv 2636 # Grassy Troll
+          - !achv 2281 # Ground Pounder
+          - !achv 2203 # Honorary Jaka Itzel
+          - !achv 2489 # Jungle Totem Hunter
+          - !achv 2352 # Lord of the Jungle
+          - !achv 2423 # Mother of Wyverns
+          - !achv 2543 # Ongoing Defense
+          - !achv 2431 # Ordnance Corps Auxiliary
+          - !achv 2257 # Pact Camper
+          - !achv 2307 # Pale Reaver Believer
+          - !achv 2541 # Patron of the Nobility
+          - !achv 2165 # Raised the Bar
+          - !achv 2499 # Salvage Pit: Gold
+          - !achv 2494 # Salvage Pit: Silver
+          - !achv 2276 # Shooting Gallery: Gold
+          - !achv 2350 # Shooting Gallery: Silver
+          - !achv 2532 # Skritt Salvager
+          - !achv 2566 # Sky Commander
+          - !achv 2211 # Sky Stalker
+          - !achv 2157 # Tendril Torchers: Gold
+          - !achv 2424 # Tendril Torchers: Silver
+          - !achv 2294 # Tetrad Trouncer
+          - !achv 2570 # The Most Dangerous Game
+          - !achv 2563 # Wartime Sommelier
 
       - name: Bladed Armor
         items:
@@ -94,43 +94,43 @@ maps:
   - name: Auric Basin
     slug: auric-basin
     collections:
-      # - name: Map
-      #   items:
-      #     - !achv 2565 # "Endurance" Strongbox
-      #     - !achv 2512 # "Obsidian Triumph" Strongbox
-      #     - !achv 2583 # "Slice of Sky" Strongbox
-      #     - !achv 2617 # "Straight and Narrow" Strongbox
-      #     - !achv 2240 # "Vengeance Rising" Strongbox
-      #     - !achv 2607 # A Fungus Among Us: Gold
-      #     - !achv 2188 # A Fungus Among Us: Silver
-      #     - !achv 2373 # A Study in Gold
-      #     - !achv 2618 # Ba-Boom
-      #     - !achv 2417 # Droppin' Bombs
-      #     - !achv 2263 # Egg Bearer
-      #     - !achv 2406 # Fallen Masks: Gold
-      #     - !achv 2200 # Fallen Masks: Silver
-      #     - !achv 2568 # Forgotten City Arches
-      #     - !achv 2216 # Hidden Amphibian
-      #     - !achv 2292 # Highest Gear
-      #     - !achv 2614 # Invisible King
-      #     - !achv 2594 # Mordrem Begone
-      #     - !achv 2342 # Mushroom Power
-      #     - !achv 2602 # No Mask Left Behind
-      #     - !achv 2445 # On Wings of Gold: Gold
-      #     - !achv 2252 # On Wings of Gold: Silver
-      #     - !achv 2427 # Powered Up
-      #     - !achv 2382 # Sanctum Scramble: Gold
-      #     - !achv 2633 # Sanctum Scramble: Silver
-      #     - !achv 2622 # Saving the City of Gold
-      #     - !achv 2634 # Tarir Challenge Winner
-      #     - !achv 2549 # Tarnished Traitor
-      #     - !achv 2331 # The Floor Is Lava?: Gold
-      #     - !achv 2484 # The Floor Is Lava?: Silver
-      #     - !achv 2283 # The Golden Chicken
-      #     - !achv 2574 # Treetop Retriever
-      #     - !achv 2555 # Ultimate Challenge Winner
-      #     - !achv 2194 # Vinetooth Hunter
-      #     - !achv 2516 # Where Exalted Dare
+      - name: Map Achievements
+        items:
+          - !achv 2565 # "Endurance" Strongbox
+          - !achv 2512 # "Obsidian Triumph" Strongbox
+          - !achv 2583 # "Slice of Sky" Strongbox
+          - !achv 2617 # "Straight and Narrow" Strongbox
+          - !achv 2240 # "Vengeance Rising" Strongbox
+          - !achv 2607 # A Fungus Among Us: Gold
+          - !achv 2188 # A Fungus Among Us: Silver
+          - !achv 2373 # A Study in Gold
+          - !achv 2618 # Ba-Boom
+          - !achv 2417 # Droppin' Bombs
+          - !achv 2263 # Egg Bearer
+          - !achv 2406 # Fallen Masks: Gold
+          - !achv 2200 # Fallen Masks: Silver
+          - !achv 2568 # Forgotten City Arches
+          - !achv 2216 # Hidden Amphibian
+          - !achv 2292 # Highest Gear
+          - !achv 2614 # Invisible King
+          - !achv 2594 # Mordrem Begone
+          - !achv 2342 # Mushroom Power
+          - !achv 2602 # No Mask Left Behind
+          - !achv 2445 # On Wings of Gold: Gold
+          - !achv 2252 # On Wings of Gold: Silver
+          - !achv 2427 # Powered Up
+          - !achv 2382 # Sanctum Scramble: Gold
+          - !achv 2633 # Sanctum Scramble: Silver
+          - !achv 2622 # Saving the City of Gold
+          - !achv 2634 # Tarir Challenge Winner
+          - !achv 2549 # Tarnished Traitor
+          - !achv 2331 # The Floor Is Lava?: Gold
+          - !achv 2484 # The Floor Is Lava?: Silver
+          - !achv 2283 # The Golden Chicken
+          - !achv 2574 # Treetop Retriever
+          - !achv 2555 # Ultimate Challenge Winner
+          - !achv 2194 # Vinetooth Hunter
+          - !achv 2516 # Where Exalted Dare
 
       - name: Auric Weapons
         items:
@@ -154,52 +154,52 @@ maps:
   - name: Tangled Depths
     slug: tangled-depths
     collections:
-      # - name: Map
-      #   items:
-      #     - !achv 2365 # "Cryptonym" Strongbox
-      #     - !achv 2446 # "Plains of Golghein" Strongbox
-      #     - !achv 2210 # "Shard of Brilliance" Strongbox
-      #     - !achv 2326 # "Sword of Smodur" Strongbox
-      #     - !achv 2437 # "Whitebear's Pride II" Strongbox
-      #     - !achv 2453 # Archeotech Adept
-      #     - !achv 2546 # Beetle Feast: Gold
-      #     - !achv 2526 # Beetle Feast: Silver
-      #     - !achv 2576 # Chak Bait
-      #     - !achv 2371 # Chak Crusher
-      #     - !achv 2233 # Chak Egg Scrambler
-      #     - !achv 2554 # Champion Chak Hunter
-      #     - !achv 2172 # Cloak and Snagger
-      #     - !achv 2386 # Crystallized Cache Seeker
-      #     - !achv 2207 # Disco Dancing Delver
-      #     - !achv 2436 # Dive Master: Chak Hive
-      #     - !achv 2334 # Drone Race: Gold
-      #     - !achv 2215 # Drone Race: Silver
-      #     - !achv 2459 # Elusive Elemental Eliminator
-      #     - !achv 2625 # Friend of the Frogs
-      #     - !achv 2151 # Gerent Slayer
-      #     - !achv 2465 # Haywire Punch-o-Matic Battle: Gold
-      #     - !achv 2430 # Haywire Punch-o-Matic Battle: Silver
-      #     - !achv 2613 # Honorary Ogre
-      #     - !achv 2155 # Honorary Rata Novan
-      #     - !achv 2579 # Lore Untangler
-      #     - !achv 2603 # Lost Lab Locator
-      #     - !achv 2286 # Master Mushroom Spelunker
-      #     - !achv 2293 # Nuhoch Lane Defender
-      #     - !achv 2323 # Ogre Airship Climber
-      #     - !achv 2261 # Ogre Lane Defender
-      #     - !achv 2615 # Potoni Masher
-      #     - !achv 2321 # Pulse Room Glider
-      #     - !achv 2310 # Rata Novus Lane Defender
-      #     - !achv 2237 # Regurgicidal
-      #     - !achv 2251 # Roost Rouster
-      #     - !achv 2523 # SCAR Lane Defender
-      #     - !achv 2299 # SCAR Supporter
-      #     - !achv 2335 # Scrap Rifle Field Test: Gold
-      #     - !achv 2230 # Scrap Rifle Field Test: Silver
-      #     - !achv 2173 # The Ley-Line Run: Gold
-      #     - !achv 2298 # The Ley-Line Run: Silver
-      #     - !achv 2462 # The Longest Glide
-      #     - !achv 2186 # Triple Mordrem Takedown
+      - name: Map Achievements
+        items:
+          - !achv 2365 # "Cryptonym" Strongbox
+          - !achv 2446 # "Plains of Golghein" Strongbox
+          - !achv 2210 # "Shard of Brilliance" Strongbox
+          - !achv 2326 # "Sword of Smodur" Strongbox
+          - !achv 2437 # "Whitebear's Pride II" Strongbox
+          - !achv 2453 # Archeotech Adept
+          - !achv 2546 # Beetle Feast: Gold
+          - !achv 2526 # Beetle Feast: Silver
+          - !achv 2576 # Chak Bait
+          - !achv 2371 # Chak Crusher
+          - !achv 2233 # Chak Egg Scrambler
+          - !achv 2554 # Champion Chak Hunter
+          - !achv 2172 # Cloak and Snagger
+          - !achv 2386 # Crystallized Cache Seeker
+          - !achv 2207 # Disco Dancing Delver
+          - !achv 2436 # Dive Master: Chak Hive
+          - !achv 2334 # Drone Race: Gold
+          - !achv 2215 # Drone Race: Silver
+          - !achv 2459 # Elusive Elemental Eliminator
+          - !achv 2625 # Friend of the Frogs
+          - !achv 2151 # Gerent Slayer
+          - !achv 2465 # Haywire Punch-o-Matic Battle: Gold
+          - !achv 2430 # Haywire Punch-o-Matic Battle: Silver
+          - !achv 2613 # Honorary Ogre
+          - !achv 2155 # Honorary Rata Novan
+          - !achv 2579 # Lore Untangler
+          - !achv 2603 # Lost Lab Locator
+          - !achv 2286 # Master Mushroom Spelunker
+          - !achv 2293 # Nuhoch Lane Defender
+          - !achv 2323 # Ogre Airship Climber
+          - !achv 2261 # Ogre Lane Defender
+          - !achv 2615 # Potoni Masher
+          - !achv 2321 # Pulse Room Glider
+          - !achv 2310 # Rata Novus Lane Defender
+          - !achv 2237 # Regurgicidal
+          - !achv 2251 # Roost Rouster
+          - !achv 2523 # SCAR Lane Defender
+          - !achv 2299 # SCAR Supporter
+          - !achv 2335 # Scrap Rifle Field Test: Gold
+          - !achv 2230 # Scrap Rifle Field Test: Silver
+          - !achv 2173 # The Ley-Line Run: Gold
+          - !achv 2298 # The Ley-Line Run: Silver
+          - !achv 2462 # The Longest Glide
+          - !achv 2186 # Triple Mordrem Takedown
 
       - name: Chak Weapons
         items:
@@ -223,34 +223,34 @@ maps:
   - name: Dragon's Stand
     slug: dragons-stand
     collections:
-      # - name: Map
-      #   items:
-      #     - !achv 2538 # "Dragonrender" Strongbox
-      #     - !achv 2515 # "Legacy of Owl" Strongbox
-      #     - !achv 2214 # "Pride of Lion's Arch" Strongbox
-      #     - !achv 2544 # "Scorchrazor II" Strongbox
-      #     - !achv 2243 # "Unsolved Conundrum" Strongbox
-      #     - !achv 2259 # Axemaster Hareth Slayer
-      #     - !achv 2605 # Bat Wrangler
-      #     - !achv 2198 # Blademaster Diarmid Slayer
-      #     - !achv 2269 # Central Tower Taker
-      #     - !achv 2175 # Dragon Bombardier
-      #     - !achv 2265 # Dragon's Stand Overviewer
-      #     - !achv 2275 # Enchanted Armor Wearer
-      #     - !achv 2590 # Fire Jumper
-      #     - !achv 2328 # Laser Lighter
-      #     - !achv 2425 # Ley Line Glider
-      #     - !achv 2496 # Mouth of Mordremoth Master
-      #     - !achv 2553 # Mouth of Mordremoth Slayer
-      #     - !achv 2414 # Munition Re-Upper
-      #     - !achv 2347 # Mushroom Musterer
-      #     - !achv 2376 # Northern Tower Taker
-      #     - !achv 2160 # Pact Pilot Protector
-      #     - !achv 2601 # Prismatic Percher
-      #     - !achv 2256 # Prismatic Plunderer
-      #     - !achv 2439 # Shooting Star
-      #     - !achv 2575 # Southern Tower Taker
-      #     - !achv 2224 # Stavemaster Adryn Slayer
-      #     - !achv 2401 # Sum Viewer
-      #     - !achv 2595 # Tamer of Wyverns
-      #     - !achv 2387 # Wallowing Whiz
+      - name: Map Achievements
+        items:
+          - !achv 2538 # "Dragonrender" Strongbox
+          - !achv 2515 # "Legacy of Owl" Strongbox
+          - !achv 2214 # "Pride of Lion's Arch" Strongbox
+          - !achv 2544 # "Scorchrazor II" Strongbox
+          - !achv 2243 # "Unsolved Conundrum" Strongbox
+          - !achv 2259 # Axemaster Hareth Slayer
+          - !achv 2605 # Bat Wrangler
+          - !achv 2198 # Blademaster Diarmid Slayer
+          - !achv 2269 # Central Tower Taker
+          - !achv 2175 # Dragon Bombardier
+          - !achv 2265 # Dragon's Stand Overviewer
+          - !achv 2275 # Enchanted Armor Wearer
+          - !achv 2590 # Fire Jumper
+          - !achv 2328 # Laser Lighter
+          - !achv 2425 # Ley Line Glider
+          - !achv 2496 # Mouth of Mordremoth Master
+          - !achv 2553 # Mouth of Mordremoth Slayer
+          - !achv 2414 # Munition Re-Upper
+          - !achv 2347 # Mushroom Musterer
+          - !achv 2376 # Northern Tower Taker
+          - !achv 2160 # Pact Pilot Protector
+          - !achv 2601 # Prismatic Percher
+          - !achv 2256 # Prismatic Plunderer
+          - !achv 2439 # Shooting Star
+          - !achv 2575 # Southern Tower Taker
+          - !achv 2224 # Stavemaster Adryn Slayer
+          - !achv 2401 # Sum Viewer
+          - !achv 2595 # Tamer of Wyverns
+          - !achv 2387 # Wallowing Whiz

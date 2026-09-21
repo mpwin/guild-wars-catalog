@@ -1,4 +1,4 @@
-use domain::{Name, collection::CollectionItem, skin::SkinId};
+use domain::{Name, achievement::AchievementId, collection::CollectionItem, skin::SkinId};
 use serde::Deserialize;
 
 use crate::ImportError;
@@ -11,8 +11,8 @@ pub struct Collection {
 
 #[derive(Deserialize)]
 pub enum Item {
-    // #[serde(rename = "achv")]
-    // Achievement(u32),
+    #[serde(rename = "achv")]
+    Achievement(u32),
     #[serde(rename = "skin")]
     Skin(u32),
 }
@@ -32,6 +32,7 @@ fn import(collection: &Collection) -> Result<domain::collection::Collection, Imp
 impl From<&Item> for CollectionItem {
     fn from(item: &Item) -> Self {
         match item {
+            Item::Achievement(id) => Self::Achievement(AchievementId(*id)),
             Item::Skin(id) => Self::Skin(SkinId::new(*id)),
         }
     }

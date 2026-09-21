@@ -59,14 +59,18 @@ async fn items_for_collection(
 ) -> sqlx::Result<Vec<CollectionItemDetails>> {
     let items = sqlx::query!(
         r#"
-        SELECT    collection_items.kind,
-                  collection_items.skin_id,
-                  skins.name AS "skin_name!"
-        FROM      collection_items
-        JOIN      skins
-                  ON skins.id = collection_items.skin_id
-        WHERE     collection_items.collection_id = $1
-        ORDER BY  collection_items.position
+        SELECT     collection_items.kind,
+                   collection_items.achievement_id,
+                   collection_items.skin_id,
+                   achievements.name AS "achievement_name?",
+                   skins.name        AS "skin_name?"
+        FROM       collection_items
+        LEFT JOIN  achievements
+                   ON achievements.id = collection_items.achievement_id
+        LEFT JOIN  skins
+                   ON skins.id = collection_items.skin_id
+        WHERE      collection_items.collection_id = $1
+        ORDER BY   collection_items.position
         "#,
         collection_id,
     )
@@ -76,9 +80,13 @@ async fn items_for_collection(
     let items = items
         .into_iter()
         .map(|item| match item.kind.as_str() {
+            "Achievement" => CollectionItemDetails::Achievement {
+                id: item.achievement_id.expect("achievement_id should be present"),
+                name: item.achievement_name.expect("achievement_name should be present"),
+            },
             "Skin" => CollectionItemDetails::Skin {
-                id: item.skin_id.expect("skin_id must be present when kind is Skin"),
-                name: item.skin_name,
+                id: item.skin_id.expect("skin_id should be present"),
+                name: item.skin_name.expect("skin_name should be present"),
             },
             kind => panic!("collection_items.kind holds an unknown value: {kind}"),
         })
@@ -142,12 +150,13 @@ async fn save_items(
     for (position, item) in items.iter().enumerate() {
         sqlx::query!(
             r#"
-            INSERT INTO collection_items (collection_id, position, kind, skin_id)
-            VALUES ($1, $2, $3, $4)
+            INSERT INTO collection_items (collection_id, position, kind, achievement_id, skin_id)
+            VALUES ($1, $2, $3, $4, $5)
             "#,
             collection_id,
             position as i32,
             item_kind(item),
+            achievement_id(item),
             skin_id(item),
         )
         .execute(&mut *connection)
@@ -164,6 +173,7 @@ pub struct CollectionDetails {
 
 #[derive(Serialize)]
 pub enum CollectionItemDetails {
+    Achievement { id: i64, name: String },
     Skin { id: i64, name: String },
 }
 
@@ -202,6 +212,14 @@ fn item_kind(item: &CollectionItem) -> &'static str {
     match item {
         CollectionItem::Achievement(_) => "Achievement",
         CollectionItem::Skin(_) => "Skin",
+    }
+}
+
+fn achievement_id(item: &CollectionItem) -> Option<i64> {
+    if let CollectionItem::Achievement(id) = item {
+        Some(id.0 as i64)
+    } else {
+        None
     }
 }
 

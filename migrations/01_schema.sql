@@ -70,17 +70,18 @@ CREATE TABLE collections (
 
 CREATE TABLE collection_items (
     PRIMARY KEY (collection_id, position),
-    collection_id BIGINT  NOT NULL
-                  REFERENCES collections (id)
-                  ON DELETE CASCADE,
-    position      INTEGER NOT NULL,
-    kind          TEXT    NOT NULL,
-                  CONSTRAINT kind_valid
-                  CHECK(kind IN ('Skin')),
-    skin_id       BIGINT
-                  REFERENCES skins (id),
-                  CONSTRAINT kind_details_match
-                  CHECK(CASE kind
-                        WHEN 'Skin' THEN skin_id IS NOT NULL
-                        END)
+    collection_id   BIGINT  NOT NULL
+                    REFERENCES collections (id)
+                    ON DELETE CASCADE,
+    position        INTEGER NOT NULL,
+    kind            TEXT    NOT NULL,
+                    CONSTRAINT kind_valid
+                    CHECK(kind IN ('Achievement', 'Skin')),
+    achievement_id  BIGINT REFERENCES achievements (id),
+    skin_id         BIGINT REFERENCES skins (id),
+                    CONSTRAINT kind_details_match
+                    CHECK(CASE kind
+                          WHEN 'Achievement' THEN achievement_id IS NOT NULL
+                          WHEN 'Skin'        THEN skin_id        IS NOT NULL
+                          END)
 );

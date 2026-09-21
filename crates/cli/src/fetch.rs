@@ -4,7 +4,7 @@ use tokio::time::sleep;
 use gw2api::client::Client;
 use storage::db::Db;
 
-pub async fn achievements(client: &Client) -> anyhow::Result<AchievementsFetched> {
+pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<AchievementsFetched> {
     let ids = client.achievement_ids().await?;
     let mut fetched = 0;
     let mut skipped = 0;
@@ -13,7 +13,7 @@ pub async fn achievements(client: &Client) -> anyhow::Result<AchievementsFetched
         for achievement in client.achievements(batch).await? {
             match gw2api::achievement::import(achievement) {
                 Some(achievement) => {
-                    println!("Achievement ID : {}", achievement.id.0);
+                    db.save_achievement(&achievement).await?;
                     fetched += 1;
                 }
                 None => skipped += 1,

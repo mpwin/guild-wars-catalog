@@ -18,6 +18,14 @@ CREATE TABLE maps (
                  UNIQUE (release_slug, position)
 );
 
+CREATE TABLE achievements (
+    PRIMARY KEY (id),
+    id           BIGINT  NOT NULL,
+    name         TEXT    NOT NULL,
+    description  TEXT,
+    requirement  TEXT
+);
+
 CREATE TABLE skins (
     PRIMARY KEY (id),
     id           BIGINT NOT NULL,

@@ -33,7 +33,7 @@ impl From<&Item> for CollectionItem {
     fn from(item: &Item) -> Self {
         match item {
             Item::Achievement(id) => Self::Achievement(AchievementId(*id)),
-            Item::Skin(id) => Self::Skin(SkinId::new(*id)),
+            Item::Skin(id) => Self::Skin(SkinId(*id)),
         }
     }
 }

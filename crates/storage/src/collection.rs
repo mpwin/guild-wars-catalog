@@ -225,7 +225,7 @@ fn achievement_id(item: &CollectionItem) -> Option<i64> {
 
 fn skin_id(item: &CollectionItem) -> Option<i64> {
     if let CollectionItem::Skin(id) = item {
-        Some(i64::from(id.get()))
+        Some(id.0 as i64)
     } else {
         None
     }

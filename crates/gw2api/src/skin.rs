@@ -96,7 +96,7 @@ impl Client {
 }
 
 pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
-    let id = domain::skin::SkinId::new(skin.id);
+    let id = domain::skin::SkinId(skin.id);
     let name = domain::Name::new(&skin.name).ok()?;
     let kind = match skin.kind {
         Kind::Weapon(details) => {
@@ -260,7 +260,7 @@ mod tests {
     fn imports_a_weapon_skin() {
         let skin = import(serde_json::from_str(ADAMANT_GUARD_GREATSWORD).unwrap()).unwrap();
 
-        assert_eq!(skin.id, domain::skin::SkinId::new(4308));
+        assert_eq!(skin.id, domain::skin::SkinId(4308));
         assert_eq!(skin.name.as_str(), "Adamant Guard Greatsword");
         assert!(matches!(
             skin.kind,

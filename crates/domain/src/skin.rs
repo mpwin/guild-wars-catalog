@@ -8,17 +8,7 @@ pub struct Skin {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub struct SkinId(u32);
-
-impl SkinId {
-    pub fn new(value: u32) -> Self {
-        Self(value)
-    }
-
-    pub fn get(self) -> u32 {
-        self.0
-    }
-}
+pub struct SkinId(pub u32);
 
 #[derive(Debug)]
 pub enum SkinKind {

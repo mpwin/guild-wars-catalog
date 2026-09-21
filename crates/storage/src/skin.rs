@@ -30,7 +30,7 @@ impl Db {
 }
 
 fn id(skin: &Skin) -> i64 {
-    i64::from(skin.id.get())
+    skin.id.0 as i64
 }
 
 fn name(skin: &Skin) -> &str {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './Sidebar.css';
 
 export function Sidebar() {
   const [navData, setNavData] = useState<ReleaseSummary[]>([]);
@@ -10,18 +11,22 @@ export function Sidebar() {
   }, []);
 
   return (
-    <nav>
+    <nav className="sidebar">
       {navData.map((release) => (
         <ul key={release.slug}>
-          <li>{release.name}</li>
+          <li className="release">
+            <a href="/">{release.name}</a>
+          </li>
           {release.maps.map((map) => (
-            <li key={map.slug}>{map.name}</li>
+            <li key={map.slug} className="map">
+              <a href="/">{map.name}</a>
+            </li>
           ))}
         </ul>
       ))}
     </nav>
   );
-};
+}
 
 type ReleaseSummary = {
   name: string,

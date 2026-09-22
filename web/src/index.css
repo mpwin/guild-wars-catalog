@@ -9,8 +9,11 @@
   --background: rgb(29, 32, 33);
   --foreground: rgb(212, 190, 152);
 
+  --blue:       rgb(125, 174, 163);
   --grey:       rgb(124, 111, 100);
   --orange:     rgb(231, 138, 78);
+  --purple:     rgb(211, 134, 155);
+  --yellow:     rgb(216, 166, 87);
 }
 
 body {

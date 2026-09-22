@@ -8,6 +8,9 @@
   /* Gruvbox Material */
   --background: rgb(29, 32, 33);
   --foreground: rgb(212, 190, 152);
+
+  --grey:       rgb(124, 111, 100);
+  --orange:     rgb(231, 138, 78);
 }
 
 body {
@@ -16,8 +19,18 @@ body {
   font-family: 'JetBrains Mono', Consolas;
   font-size: 20px;
   font-synthesis: none;
+  margin: 0;
 }
 
 h1 {
   font: inherit;
+  margin: 0;
+}
+
+a {
+  text-decoration: inherit;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }

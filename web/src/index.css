@@ -22,7 +22,7 @@ body {
   font-family: 'JetBrains Mono', Consolas;
   font-size: 20px;
   font-synthesis: none;
-  margin: 0;
+  margin: 10px 0 0 0;
 }
 
 h1, h2 {

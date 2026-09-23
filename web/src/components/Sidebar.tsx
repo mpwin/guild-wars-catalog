@@ -21,7 +21,7 @@ export function Sidebar() {
           </li>
           {release.maps.map((map) => (
             <li key={map.slug} className="map">
-              <a href="/">{map.name}</a>
+              <Link to={`${release.slug}/${map.slug}`}>{map.name}</Link>
             </li>
           ))}
         </ul>

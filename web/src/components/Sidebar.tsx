@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
+
 import './Sidebar.css';
 
 export function Sidebar() {
@@ -15,7 +17,7 @@ export function Sidebar() {
       {navData.map((release) => (
         <ul key={release.slug}>
           <li className="release">
-            <a href="/">{release.name}</a>
+            <Link to={`${release.slug}`}>{release.name}</Link>
           </li>
           {release.maps.map((map) => (
             <li key={map.slug} className="map">

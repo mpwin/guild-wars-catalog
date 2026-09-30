@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
+import type { ReleaseDetails } from '../api/release.ts';
 import { Collection } from './Collection.tsx';
 import './ReleasePage.css';
 
 export function ReleasePage() {
-  const [data, setData] = useState<ReleaseData>();
+  const [data, setData] = useState<ReleaseDetails>();
   const { releaseSlug } = useParams();
 
   useEffect(() => {
     fetch(`/api/releases/${releaseSlug}`)
-      .then(response => response.json() as Promise<ReleaseData>)
+      .then(response => response.json() as Promise<ReleaseDetails>)
       .then(data => setData(data));
   }, [releaseSlug]);
 
@@ -30,36 +31,3 @@ export function ReleasePage() {
     </div>
   );
 }
-
-type ReleaseData = {
-  name: string;
-  slug: string;
-  maps: MapData[];
-  collections: CollectionData[];
-};
-
-type MapData = {
-  name: string;
-  slug: string;
-};
-
-type CollectionData = {
-  name: string;
-  items: CollectionItem[];
-};
-
-type CollectionItem =
-  | AchievementItem
-  | SkinItem;
-
-type AchievementItem = {
-  kind: "Achievement";
-  id: number;
-  name: string;
-};
-
-type SkinItem = {
-  kind: "Skin";
-  id: number;
-  name: string;
-};

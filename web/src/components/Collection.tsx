@@ -1,5 +1,7 @@
+import type { CollectionDetails } from '../api/collection.ts';
+
 type CollectionProps = {
-  collection: CollectionData;
+  collection: CollectionDetails;
 };
 
 export function Collection({ collection }: CollectionProps) {
@@ -14,24 +16,3 @@ export function Collection({ collection }: CollectionProps) {
     </section>
   );
 }
-
-type CollectionData = {
-  name: string;
-  items: CollectionItem[];
-};
-
-type CollectionItem =
-  | AchievementItem
-  | SkinItem;
-
-type AchievementItem = {
-  kind: "Achievement";
-  id: number;
-  name: string;
-};
-
-type SkinItem = {
-  kind: "Skin";
-  id: number;
-  name: string;
-};

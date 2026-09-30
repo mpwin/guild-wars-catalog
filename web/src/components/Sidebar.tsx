@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
+import type { ReleaseSummary } from '../api/release.ts';
 import './Sidebar.css';
 
 export function Sidebar() {
@@ -29,14 +30,3 @@ export function Sidebar() {
     </nav>
   );
 }
-
-type ReleaseSummary = {
-  name: string,
-  slug: string,
-  maps: MapSummary[],
-};
-
-type MapSummary = {
-  name: string,
-  slug: string,
-};

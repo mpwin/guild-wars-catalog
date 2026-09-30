@@ -20,9 +20,9 @@ export function ReleasePage() {
   return (
     <div className="release-page">
       <h2>{data.name}</h2>
-      {data.maps.map((map_data) => (
-        <div key={map_data.slug} className="map-data">
-          {map_data.name}
+      {data.maps.map((map) => (
+        <div key={map.slug} className="map">
+          {map.name}
         </div>
       ))}
       {data.collections.map((collection) => (

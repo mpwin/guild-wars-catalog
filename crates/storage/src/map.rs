@@ -3,7 +3,7 @@ use serde::Serialize;
 use sqlx::PgConnection;
 
 use crate::{
-    collection::{self, CollectionDetails, Owner},
+    collection::{self, CollectionGroup, Owner},
     db::Db,
 };
 
@@ -83,5 +83,5 @@ pub struct MapSummary {
 pub struct MapDetails {
     pub name: String,
     pub slug: String,
-    pub collections: Vec<CollectionDetails>,
+    pub collections: Vec<CollectionGroup>,
 }

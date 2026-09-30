@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
 import type { MapDetails } from '../api/map.ts';
-import { Collection } from './Collection.tsx';
+import { CollectionGrid } from './CollectionGrid.tsx';
 import './MapPage.css';
 
 export function MapPage() {
@@ -20,9 +20,7 @@ export function MapPage() {
   return (
     <div className="map-page">
       <h2>{data.name}</h2>
-      {data.collections.map((collection) => (
-        <Collection key={collection.name} collection={collection} />
-      ))}
+      <CollectionGrid columns={data.collections} />
     </div>
   );
 }

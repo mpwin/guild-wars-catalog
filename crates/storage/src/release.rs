@@ -4,7 +4,7 @@ use domain::release::Release;
 use serde::Serialize;
 
 use crate::{
-    collection::{self, CollectionDetails, Owner},
+    collection::{self, CollectionGroup, Owner},
     db::Db,
     map::{self, MapSummary},
 };
@@ -135,6 +135,6 @@ pub struct ReleaseSummary {
 pub struct ReleaseDetails {
     pub name: String,
     pub slug: String,
-    pub collections: Vec<CollectionDetails>,
+    pub collections: Vec<CollectionGroup>,
     pub maps: Vec<MapSummary>,
 }

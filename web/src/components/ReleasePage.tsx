@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
 import type { ReleaseDetails } from '../api/release.ts';
-import { Collection } from './Collection.tsx';
+import { CollectionGrid } from './CollectionGrid.tsx';
 import './ReleasePage.css';
 
 export function ReleasePage() {
@@ -25,9 +25,7 @@ export function ReleasePage() {
           {map.name}
         </div>
       ))}
-      {data.collections.map((collection) => (
-        <Collection key={collection.name} collection={collection} />
-      ))}
+      <CollectionGrid columns={data.collections} />
     </div>
   );
 }

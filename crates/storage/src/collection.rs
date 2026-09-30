@@ -1,3 +1,5 @@
+use std::collections::BTreeMap;
+
 use domain::{
     collection::{Collection, CollectionItem},
     map::MapSlug,
@@ -6,11 +8,11 @@ use domain::{
 use serde::Serialize;
 use sqlx::{PgConnection, PgPool};
 
-pub(crate) async fn for_release(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<CollectionDetails>> {
+pub(crate) async fn for_release(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<CollectionGroup>> {
     let rows = sqlx::query_as!(
         CollectionRow,
         r#"
-        SELECT  id, name
+        SELECT  id, name, group_number
         FROM    collections
         WHERE   release_slug = $1
         "#,
@@ -22,11 +24,11 @@ pub(crate) async fn for_release(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<C
     with_items(pool, rows).await
 }
 
-pub(crate) async fn for_map(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<CollectionDetails>> {
+pub(crate) async fn for_map(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<CollectionGroup>> {
     let rows = sqlx::query_as!(
         CollectionRow,
         r#"
-        SELECT  id, name
+        SELECT  id, name, group_number
         FROM    collections
         WHERE   map_slug = $1
         "#,
@@ -41,16 +43,16 @@ pub(crate) async fn for_map(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<Colle
 async fn with_items(
     pool: &PgPool,
     rows: Vec<CollectionRow>,
-) -> sqlx::Result<Vec<CollectionDetails>> {
-    let mut collections = Vec::with_capacity(rows.len());
+) -> sqlx::Result<Vec<CollectionGroup>> {
+    let mut groups: BTreeMap<i32, Vec<CollectionDetails>> = BTreeMap::new();
     for row in rows {
         let items = items_for_collection(pool, row.id).await?;
-        collections.push(CollectionDetails {
+        groups.entry(row.group_number).or_default().push(CollectionDetails {
             name: row.name,
             items: items,
         });
     }
-    Ok(collections)
+    Ok(groups.into_values().collect())
 }
 
 async fn items_for_collection(
@@ -166,6 +168,8 @@ async fn save_items(
     Ok(())
 }
 
+pub type CollectionGroup = Vec<CollectionDetails>;
+
 #[derive(Serialize)]
 pub struct CollectionDetails {
     pub name: String,
@@ -182,6 +186,7 @@ pub enum CollectionItemDetails {
 struct CollectionRow {
     id: i64,
     name: String,
+    group_number: i32,
 }
 
 pub(crate) enum Owner<'a> {

@@ -1,3 +1,5 @@
+export type CollectionGroup = CollectionDetails[];
+
 export type CollectionDetails = {
   name: string;
   items: CollectionItem[];

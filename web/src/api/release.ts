@@ -1,5 +1,5 @@
 import type { MapSummary } from './map.ts';
-import type { CollectionDetails } from './collection.ts';
+import type { CollectionGroup } from './collection.ts';
 
 export type ReleaseSummary = {
   name: string;
@@ -11,5 +11,5 @@ export type ReleaseDetails = {
   name: string;
   slug: string;
   maps: MapSummary[];
-  collections: CollectionDetails[];
+  collections: CollectionGroup[];
 };

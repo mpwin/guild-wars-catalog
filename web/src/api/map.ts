@@ -1,4 +1,4 @@
-import type { CollectionDetails } from './collection.ts';
+import type { CollectionGroup } from './collection.ts';
 
 export type MapSummary = {
   name: string;
@@ -8,5 +8,5 @@ export type MapSummary = {
 export type MapDetails = {
   name: string;
   slug: string;
-  collections: CollectionDetails[];
+  collections: CollectionGroup[];
 };

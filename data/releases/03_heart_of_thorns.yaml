@@ -3,6 +3,7 @@ release:
   slug: heart-of-thorns
   collections:
     - name: Reclaimed Weapons
+      group: 1
       items:
         - !skin 5896 # Axe
         - !skin 5897 # Dagger
@@ -26,6 +27,7 @@ maps:
     slug: verdant-brink
     collections:
       - name: Map Achievements
+        group: 1
         items:
           - !achv 2631 # "Faren's Flyer" Strongbox
           - !achv 2249 # "Glory of Tyria" Strongbox
@@ -71,6 +73,7 @@ maps:
           - !achv 2563 # Wartime Sommelier
 
       - name: Bladed Armor
+        group: 2
         items:
           - !skin 6338 # Heavy  | Helm
           - !skin 6428 # Heavy  | Shoulders
@@ -95,6 +98,7 @@ maps:
     slug: auric-basin
     collections:
       - name: Map Achievements
+        group: 1
         items:
           - !achv 2565 # "Endurance" Strongbox
           - !achv 2512 # "Obsidian Triumph" Strongbox
@@ -133,6 +137,7 @@ maps:
           - !achv 2516 # Where Exalted Dare
 
       - name: Auric Weapons
+        group: 2
         items:
           - !skin 6153 # Axe
           - !skin 6322 # Dagger
@@ -155,6 +160,7 @@ maps:
     slug: tangled-depths
     collections:
       - name: Map Achievements
+        group: 1
         items:
           - !achv 2365 # "Cryptonym" Strongbox
           - !achv 2446 # "Plains of Golghein" Strongbox
@@ -202,6 +208,7 @@ maps:
           - !achv 2186 # Triple Mordrem Takedown
 
       - name: Chak Weapons
+        group: 2
         items:
           - !skin 6407 # Axe
           - !skin 6221 # Dagger
@@ -224,6 +231,7 @@ maps:
     slug: dragons-stand
     collections:
       - name: Map Achievements
+        group: 1
         items:
           - !achv 2538 # "Dragonrender" Strongbox
           - !achv 2515 # "Legacy of Owl" Strongbox

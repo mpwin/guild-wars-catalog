@@ -6,6 +6,7 @@ use crate::ImportError;
 #[derive(Deserialize)]
 pub struct Collection {
     pub name: String,
+    pub group: u8,
     pub items: Vec<Item>,
 }
 
@@ -25,8 +26,9 @@ pub(crate) fn import_all(
 
 fn import(collection: &Collection) -> Result<domain::collection::Collection, ImportError> {
     let name = Name::new(&collection.name)?;
+    let group = collection.group;
     let items = collection.items.iter().map(CollectionItem::from).collect();
-    Ok(domain::collection::Collection { name, items })
+    Ok(domain::collection::Collection { name, group, items })
 }
 
 impl From<&Item> for CollectionItem {

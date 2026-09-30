@@ -54,6 +54,7 @@ CREATE TABLE collections (
     PRIMARY KEY (id),
     id           BIGINT GENERATED ALWAYS AS IDENTITY,
     name         TEXT   NOT NULL,
+    group_number INTEGER NOT NULL,
     owner_kind   TEXT   NOT NULL,
                  CONSTRAINT owner_kind_valid
                  CHECK(owner_kind IN ('Release', 'Map')),

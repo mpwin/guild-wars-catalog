@@ -125,11 +125,12 @@ async fn save(
 ) -> sqlx::Result<()> {
     let id = sqlx::query_scalar!(
         r#"
-        INSERT INTO collections (name, owner_kind, release_slug, map_slug)
-        VALUES ($1, $2, $3, $4)
+        INSERT INTO collections (name, group_number, owner_kind, release_slug, map_slug)
+        VALUES ($1, $2, $3, $4, $5)
         RETURNING id
         "#,
         collection.name.as_str(),
+        collection.group as i32,
         owner_kind(owner),
         release_slug(owner),
         map_slug(owner),

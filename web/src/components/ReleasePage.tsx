@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
+import { Collection } from './Collection.tsx';
 import './ReleasePage.css';
 
 export function ReleasePage() {
@@ -23,6 +24,9 @@ export function ReleasePage() {
           {map_data.name}
         </div>
       ))}
+      {data.collections.map((collection) => (
+        <Collection key={collection.name} collection={collection} />
+      ))}
     </div>
   );
 }
@@ -31,9 +35,31 @@ type ReleaseData = {
   name: string;
   slug: string;
   maps: MapData[];
+  collections: CollectionData[];
 };
 
 type MapData = {
   name: string;
   slug: string;
+};
+
+type CollectionData = {
+  name: string;
+  items: CollectionItem[];
+};
+
+type CollectionItem =
+  | AchievementItem
+  | SkinItem;
+
+type AchievementItem = {
+  kind: "Achievement";
+  id: number;
+  name: string;
+};
+
+type SkinItem = {
+  kind: "Skin";
+  id: number;
+  name: string;
 };

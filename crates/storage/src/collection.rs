@@ -172,6 +172,7 @@ pub struct CollectionDetails {
 }
 
 #[derive(Serialize)]
+#[serde(tag = "kind")]
 pub enum CollectionItemDetails {
     Achievement { id: i64, name: String },
     Skin { id: i64, name: String },

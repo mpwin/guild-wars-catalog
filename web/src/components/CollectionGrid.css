@@ -1,0 +1,11 @@
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  .column {
+    align-content: start;
+    display: grid;
+    gap: 10px;
+  }
+}

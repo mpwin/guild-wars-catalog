@@ -1,7 +1,10 @@
 .app {
+  max-width: 100rem;
+  margin-inline: auto;
+
   display: grid;
   grid-template-rows: auto 1fr;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: auto 1fr;
   grid-template-areas:
     "header  header"
     "sidebar content";

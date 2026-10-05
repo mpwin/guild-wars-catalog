@@ -20,7 +20,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: 'JetBrains Mono', Consolas;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-synthesis: none;
   margin: 10px 0 0 0;
 }

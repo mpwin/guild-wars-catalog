@@ -1,0 +1,15 @@
+.collection {
+  border: 2px solid var(--grey);
+  padding: 0.75rem 1.25rem;
+
+  h3 {
+    color: var(--purple);
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}

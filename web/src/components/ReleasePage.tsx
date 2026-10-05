@@ -19,12 +19,9 @@ export function ReleasePage() {
 
   return (
     <div className="release-page">
-      <h2>{data.name}</h2>
-      {data.maps.map((map) => (
-        <div key={map.slug} className="map">
-          {map.name}
-        </div>
-      ))}
+      <div className="header">
+        <h2>{data.name}</h2>
+      </div>
       <CollectionGrid columns={data.collections} />
     </div>
   );

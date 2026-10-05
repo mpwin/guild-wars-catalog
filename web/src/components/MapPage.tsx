@@ -19,7 +19,9 @@ export function MapPage() {
 
   return (
     <div className="map-page">
-      <h2>{data.name}</h2>
+      <div className="header">
+        <h2>{data.name}</h2>
+      </div>
       <CollectionGrid columns={data.collections} />
     </div>
   );

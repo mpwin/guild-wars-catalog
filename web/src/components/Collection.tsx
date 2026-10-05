@@ -1,4 +1,5 @@
 import type { CollectionDetails } from '../api/collection.ts';
+import './Collection.css';
 
 type CollectionProps = {
   collection: CollectionDetails;
@@ -6,7 +7,7 @@ type CollectionProps = {
 
 export function Collection({ collection }: CollectionProps) {
   return (
-    <section>
+    <section className="collection">
       <h3>{collection.name}</h3>
       <ul>
         {collection.items.map((item) => (

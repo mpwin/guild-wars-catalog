@@ -1,5 +1,6 @@
 import type { CollectionGroup } from '../api/collection.ts';
 import { Collection } from './Collection.tsx';
+import './CollectionGrid.css';
 
 type CollectionGridProps = {
   columns: CollectionGroup[];

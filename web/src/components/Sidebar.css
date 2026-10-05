@@ -1,6 +1,8 @@
 .sidebar {
+  align-self: start;
   border: 2px solid var(--grey);
-  padding: 10px 0 10px 20px;
+  padding: 0.75rem 1.25rem;
+  width: 20ch;
 
   ul {
     list-style: none;
@@ -13,7 +15,7 @@
   }
 
   .map {
-    margin-top: 4px;
+    margin-top: 0.25rem;
 
     &::before {
       content: "├ ";

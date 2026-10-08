@@ -6,16 +6,16 @@ use crate::client::Client;
 
 #[derive(Deserialize, Debug)]
 pub struct Skin {
-    pub id: u32,
-    pub name: String,
+    id: u32,
+    name: String,
 
     #[serde(flatten)]
-    pub kind: Kind,
+    kind: Kind,
 }
 
 #[derive(Deserialize, Debug)]
 #[serde(tag = "type", content = "details")]
-pub enum Kind {
+enum Kind {
     Weapon(WeaponDetails),
     Armor(ArmorDetails),
     Back,
@@ -23,13 +23,13 @@ pub enum Kind {
 }
 
 #[derive(Deserialize, Debug)]
-pub struct WeaponDetails {
+struct WeaponDetails {
     #[serde(rename = "type")]
-    pub kind: WeaponKind,
+    kind: WeaponKind,
 }
 
 #[derive(Deserialize, PartialEq, Debug)]
-pub enum WeaponKind {
+enum WeaponKind {
     Axe,
     Dagger,
     Focus,
@@ -56,14 +56,14 @@ pub enum WeaponKind {
 }
 
 #[derive(Deserialize, Debug)]
-pub struct ArmorDetails {
+struct ArmorDetails {
     #[serde(rename = "type")]
-    pub kind: ArmorKind,
-    pub weight_class: WeightClass,
+    kind: ArmorKind,
+    weight_class: WeightClass,
 }
 
 #[derive(Deserialize, PartialEq, Debug)]
-pub enum ArmorKind {
+enum ArmorKind {
     Helm,
     HelmAquatic,
     Shoulders,
@@ -74,7 +74,7 @@ pub enum ArmorKind {
 }
 
 #[derive(Deserialize, PartialEq, Debug)]
-pub enum WeightClass {
+enum WeightClass {
     Heavy,
     Medium,
     Light,

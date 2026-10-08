@@ -18,10 +18,10 @@ impl Client {
 
 #[derive(Deserialize)]
 pub struct Achievement {
-    pub id: u32,
-    pub name: String,
-    pub description: String,
-    pub requirement: String,
+    id: u32,
+    name: String,
+    description: String,
+    requirement: String,
 }
 
 pub fn import(achievement: Achievement) -> Option<domain::achievement::Achievement> {

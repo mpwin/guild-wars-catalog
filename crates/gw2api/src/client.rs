@@ -16,8 +16,10 @@ impl Client {
     pub async fn get<T: DeserializeOwned>(&self, path: &str) -> reqwest::Result<T> {
         self.client
             .get(format!("{GW2_API_BASE_URL}{path}"))
-            .send().await?
+            .send()
+            .await?
             .error_for_status()?
-            .json().await
+            .json()
+            .await
     }
 }

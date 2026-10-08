@@ -11,7 +11,11 @@ impl Client {
     }
 
     pub async fn achievements(&self, ids: &[AchievementId]) -> reqwest::Result<Vec<Achievement>> {
-        let ids = ids.iter().map(|id| id.0.to_string()).collect::<Vec<_>>().join(",");
+        let ids = ids
+            .iter()
+            .map(|id| id.0.to_string())
+            .collect::<Vec<_>>()
+            .join(",");
         self.get(&format!("achievements?ids={ids}")).await
     }
 }

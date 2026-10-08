@@ -101,15 +101,11 @@ pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
     let id = SkinId(skin.id);
     let name = domain::Name::new(&skin.name).ok()?;
     let kind = match skin.kind {
-        Kind::Weapon(details) => {
-            domain::skin::SkinKind::Weapon(weapon(details.kind)?)
-        }
-        Kind::Armor(details) => {
-            domain::skin::SkinKind::Armor {
-                slot: details.kind.into(),
-                weight: weight(details.weight_class)?,
-            }
-        }
+        Kind::Weapon(details) => domain::skin::SkinKind::Weapon(weapon(details.kind)?),
+        Kind::Armor(details) => domain::skin::SkinKind::Armor {
+            slot: details.kind.into(),
+            weight: weight(details.weight_class)?,
+        },
         Kind::Back => domain::skin::SkinKind::Back,
         Kind::Gathering(_) => return None,
     };
@@ -295,7 +291,9 @@ mod tests {
         let skin = Skin {
             id: 1,
             name: String::from(""),
-            kind: Kind::Weapon(WeaponDetails { kind: WeaponKind::Greatsword }),
+            kind: Kind::Weapon(WeaponDetails {
+                kind: WeaponKind::Greatsword,
+            }),
         };
 
         assert!(import(skin).is_none());

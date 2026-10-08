@@ -1,14 +1,17 @@
 use serde::Deserialize;
 
+use domain::achievement::AchievementId;
+
 use crate::client::Client;
 
 impl Client {
-    pub async fn achievement_ids(&self) -> reqwest::Result<Vec<u32>> {
-        self.get("/achievements").await
+    pub async fn achievement_ids(&self) -> reqwest::Result<Vec<AchievementId>> {
+        let ids: Vec<u32> = self.get("/achievements").await?;
+        Ok(ids.into_iter().map(AchievementId).collect())
     }
 
-    pub async fn achievements(&self, ids: &[u32]) -> reqwest::Result<Vec<Achievement>> {
-        let ids = ids.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
+    pub async fn achievements(&self, ids: &[AchievementId]) -> reqwest::Result<Vec<Achievement>> {
+        let ids = ids.iter().map(|id| id.0.to_string()).collect::<Vec<_>>().join(",");
         self.get(&format!("/achievements?ids={ids}")).await
     }
 }
@@ -22,7 +25,7 @@ pub struct Achievement {
 }
 
 pub fn import(achievement: Achievement) -> Option<domain::achievement::Achievement> {
-    let id = domain::achievement::AchievementId(achievement.id);
+    let id = AchievementId(achievement.id);
     let name = domain::Name::new(&achievement.name).ok()?;
     let description = achievement.description;
     let requirement = achievement.requirement;

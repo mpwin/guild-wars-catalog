@@ -1,5 +1,7 @@
 use serde::{Deserialize, de::IgnoredAny};
 
+use domain::skin::SkinId;
+
 use crate::client::Client;
 
 #[derive(Deserialize, Debug)]
@@ -80,23 +82,23 @@ pub enum WeightClass {
 }
 
 impl Client {
-    pub async fn skin_ids(&self) -> reqwest::Result<Vec<u32>> {
-        self.get("/skins").await
+    pub async fn skin_ids(&self) -> reqwest::Result<Vec<SkinId>> {
+        let ids: Vec<u32> = self.get("/skins").await?;
+        Ok(ids.into_iter().map(SkinId).collect())
     }
 
-    pub async fn skins(&self, ids: &[u32]) -> reqwest::Result<Vec<Skin>> {
+    pub async fn skins(&self, ids: &[SkinId]) -> reqwest::Result<Vec<Skin>> {
         let ids = ids
             .iter()
-            .map(u32::to_string)
+            .map(|id| id.0.to_string())
             .collect::<Vec<_>>()
             .join(",");
-
         self.get(&format!("/skins?ids={ids}")).await
     }
 }
 
 pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
-    let id = domain::skin::SkinId(skin.id);
+    let id = SkinId(skin.id);
     let name = domain::Name::new(&skin.name).ok()?;
     let kind = match skin.kind {
         Kind::Weapon(details) => {

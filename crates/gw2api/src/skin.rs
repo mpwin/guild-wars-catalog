@@ -83,7 +83,7 @@ enum WeightClass {
 
 impl Client {
     pub async fn skin_ids(&self) -> reqwest::Result<Vec<SkinId>> {
-        let ids: Vec<u32> = self.get("/skins").await?;
+        let ids: Vec<u32> = self.get("skins").await?;
         Ok(ids.into_iter().map(SkinId).collect())
     }
 
@@ -93,7 +93,7 @@ impl Client {
             .map(|id| id.0.to_string())
             .collect::<Vec<_>>()
             .join(",");
-        self.get(&format!("/skins?ids={ids}")).await
+        self.get(&format!("skins?ids={ids}")).await
     }
 }
 

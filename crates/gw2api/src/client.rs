@@ -1,6 +1,6 @@
 use serde::de::DeserializeOwned;
 
-const GW2_API_BASE_URL: &str = "https://api.guildwars2.com/v2";
+const GW2_API_BASE_URL: &str = "https://api.guildwars2.com/v2/";
 
 pub struct Client {
     client: reqwest::Client,

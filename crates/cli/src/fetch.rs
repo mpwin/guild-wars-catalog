@@ -1,5 +1,4 @@
 use std::time::Duration;
-use tokio::time::sleep;
 
 use gw2api::client::Client;
 use storage::db::Db;
@@ -19,7 +18,6 @@ pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
                 None => skipped += 1,
             }
         }
-        sleep(Duration::from_secs(2)).await;
     }
     Ok(Fetched { saved, skipped })
 }
@@ -39,7 +37,6 @@ pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
                 None => skipped += 1,
             }
         }
-        sleep(Duration::from_secs(2)).await;
     }
     Ok(Fetched { saved, skipped })
 }

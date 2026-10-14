@@ -1,9 +1,11 @@
+mod account;
 mod map;
 mod release;
 
 use axum::{Router, routing::get};
 use storage::db::Db;
 
+use crate::account::get_unlocks;
 use crate::map::get_map;
 use crate::release::{get_release, list_releases};
 
@@ -16,6 +18,7 @@ async fn main() -> anyhow::Result<()> {
 
     let app = Router::new()
         .route("/api", get(root))
+        .route("/api/account/unlocks", get(get_unlocks))
         .route("/api/maps/{slug}", get(get_map))
         .route("/api/releases", get(list_releases))
         .route("/api/releases/{slug}", get(get_release))

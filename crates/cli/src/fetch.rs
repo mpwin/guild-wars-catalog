@@ -1,5 +1,3 @@
-use std::time::Duration;
-
 use gw2api::client::Client;
 use storage::db::Db;
 

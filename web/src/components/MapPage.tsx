@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
-import { MapDetails } from '../api/map.ts';
+import { fetchMap, type MapDetails } from '../api/map.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
 import './MapPage.css';
 
@@ -10,9 +10,8 @@ export function MapPage() {
   const { mapSlug } = useParams();
 
   useEffect(() => {
-    fetch(`/api/maps/${mapSlug}`)
-      .then(response => response.json())
-      .then(json => setData(MapDetails.parse(json)));
+    if (!mapSlug) return;
+    fetchMap(mapSlug).then(setData);
   }, [mapSlug]);
 
   if (!data) return <div>Loading...</div>;

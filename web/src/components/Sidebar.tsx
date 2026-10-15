@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
-import { ReleaseSummary } from '../api/release.ts';
+import { fetchReleases, type ReleaseSummary } from '../api/release.ts';
 import './Sidebar.css';
 
 export function Sidebar() {
   const [navData, setNavData] = useState<ReleaseSummary[]>([]);
 
   useEffect(() => {
-    fetch('/api/releases')
-      .then(response => response.json())
-      .then(json => setNavData(ReleaseSummary.array().parse(json)));
+    fetchReleases().then(setNavData);
   }, []);
 
   return (

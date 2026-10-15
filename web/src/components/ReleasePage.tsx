@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
-import { ReleaseDetails } from '../api/release.ts';
+import { fetchRelease, type ReleaseDetails } from '../api/release.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
 import './ReleasePage.css';
 
@@ -10,9 +10,8 @@ export function ReleasePage() {
   const { releaseSlug } = useParams();
 
   useEffect(() => {
-    fetch(`/api/releases/${releaseSlug}`)
-      .then(response => response.json())
-      .then(json => setData(ReleaseDetails.parse(json)));
+    if (!releaseSlug) return;
+    fetchRelease(releaseSlug).then(setData);
   }, [releaseSlug]);
 
   if (!data) return <div>Loading...</div>;

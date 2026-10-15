@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { CollectionGroup } from './collection.ts';
+import { getJson } from './fetch.ts';
 
 export const MapSummary = z.object({
   name: z.string(),
@@ -14,3 +15,7 @@ export const MapDetails = z.object({
   collections: z.array(CollectionGroup),
 });
 export type MapDetails = z.infer<typeof MapDetails>;
+
+export function fetchMap(slug: string): Promise<MapDetails> {
+  return getJson(`/api/maps/${slug}`, MapDetails);
+}

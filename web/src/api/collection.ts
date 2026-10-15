@@ -1,22 +1,27 @@
-export type CollectionGroup = CollectionDetails[];
+import { z } from 'zod';
 
-export type CollectionDetails = {
-  name: string;
-  items: CollectionItem[];
-};
+const Achievement = z.object({
+  kind: z.literal('Achievement'),
+  id: z.uint32(),
+  name: z.string(),
+});
 
-type CollectionItem =
-  | Achievement
-  | Skin;
+const Skin = z.object({
+  kind: z.literal('Skin'),
+  id: z.uint32(),
+  name: z.string(),
+});
 
-type Achievement = {
-  kind: "Achievement";
-  id: number;
-  name: string;
-};
+const CollectionItem = z.discriminatedUnion('kind', [
+  Achievement,
+  Skin,
+]);
 
-type Skin = {
-  kind: "Skin";
-  id: number;
-  name: string;
-};
+export const CollectionDetails = z.object({
+  name: z.string(),
+  items: z.array(CollectionItem),
+});
+export type CollectionDetails = z.infer<typeof CollectionDetails>;
+
+export const CollectionGroup = z.array(CollectionDetails);
+export type CollectionGroup = z.infer<typeof CollectionGroup>;

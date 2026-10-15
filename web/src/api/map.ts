@@ -1,12 +1,16 @@
-import type { CollectionGroup } from './collection.ts';
+import { z } from 'zod';
 
-export type MapSummary = {
-  name: string;
-  slug: string;
-};
+import { CollectionGroup } from './collection.ts';
 
-export type MapDetails = {
-  name: string;
-  slug: string;
-  collections: CollectionGroup[];
-};
+export const MapSummary = z.object({
+  name: z.string(),
+  slug: z.string(),
+});
+export type MapSummary = z.infer<typeof MapSummary>;
+
+export const MapDetails = z.object({
+  name: z.string(),
+  slug: z.string(),
+  collections: z.array(CollectionGroup),
+});
+export type MapDetails = z.infer<typeof MapDetails>;

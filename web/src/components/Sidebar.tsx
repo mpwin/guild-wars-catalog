@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
-import type { ReleaseSummary } from '../api/release.ts';
+import { ReleaseSummary } from '../api/release.ts';
 import './Sidebar.css';
 
 export function Sidebar() {
@@ -9,8 +9,8 @@ export function Sidebar() {
 
   useEffect(() => {
     fetch('/api/releases')
-      .then(response => response.json() as Promise<ReleaseSummary[]>)
-      .then(data => setNavData(data));
+      .then(response => response.json())
+      .then(json => setNavData(ReleaseSummary.array().parse(json)));
   }, []);
 
   return (

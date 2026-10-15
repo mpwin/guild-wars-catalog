@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
 
+import { useRequiredParam } from '../params.ts';
 import { fetchMap, type MapDetails } from '../api/map.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
 import './MapPage.css';
 
 export function MapPage() {
   const [data, setData] = useState<MapDetails>();
-  const { mapSlug } = useParams();
+  const mapSlug = useRequiredParam('mapSlug');
 
   useEffect(() => {
-    if (!mapSlug) return;
     fetchMap(mapSlug).then(setData);
   }, [mapSlug]);
 

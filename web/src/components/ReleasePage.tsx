@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
 
+import { useRequiredParam } from '../params.ts';
 import { fetchRelease, type ReleaseDetails } from '../api/release.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
 import './ReleasePage.css';
 
 export function ReleasePage() {
   const [data, setData] = useState<ReleaseDetails>();
-  const { releaseSlug } = useParams();
+  const releaseSlug = useRequiredParam('releaseSlug');
 
   useEffect(() => {
-    if (!releaseSlug) return;
     fetchRelease(releaseSlug).then(setData);
   }, [releaseSlug]);
 

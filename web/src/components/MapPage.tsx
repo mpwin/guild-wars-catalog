@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 import { useRequiredParam } from '../params.ts';
-import { fetchMap, type MapDetails } from '../api/map.ts';
+import { fetchMap } from '../api/map.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
 import './MapPage.css';
 
 export function MapPage() {
-  const [data, setData] = useState<MapDetails>();
   const mapSlug = useRequiredParam('mapSlug');
+  const { isPending, error, data } = useQuery({
+    queryKey: ['maps', mapSlug],
+    queryFn: () => fetchMap(mapSlug),
+  });
 
-  useEffect(() => {
-    fetchMap(mapSlug).then(setData);
-  }, [mapSlug]);
-
-  if (!data) return <div>Loading...</div>;
+  if (isPending) return <div>Loading...</div>;
+  if (error) return <div>Error: {error.message}</div>;
 
   return (
     <div className="map-page">

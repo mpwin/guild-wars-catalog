@@ -1,19 +1,21 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
 
-import { fetchReleases, type ReleaseSummary } from '../api/release.ts';
+import { fetchReleases } from '../api/release.ts';
 import './Sidebar.css';
 
 export function Sidebar() {
-  const [navData, setNavData] = useState<ReleaseSummary[]>([]);
+  const { isPending, error, data } = useQuery({
+    queryKey: ['releases'],
+    queryFn: () => fetchReleases(),
+  });
 
-  useEffect(() => {
-    fetchReleases().then(setNavData);
-  }, []);
+  if (isPending) return <div>Loading...</div>;
+  if (error) return <div>Error: {error.message}</div>;
 
   return (
     <nav className="sidebar">
-      {navData.map((release) => (
+      {data.map((release) => (
         <ul key={release.slug}>
           <li className="release">
             <Link to={`${release.slug}`}>{release.name}</Link>

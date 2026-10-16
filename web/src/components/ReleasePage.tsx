@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 import { useRequiredParam } from '../params.ts';
-import { fetchRelease, type ReleaseDetails } from '../api/release.ts';
+import { fetchRelease } from '../api/release.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
 import './ReleasePage.css';
 
 export function ReleasePage() {
-  const [data, setData] = useState<ReleaseDetails>();
   const releaseSlug = useRequiredParam('releaseSlug');
+  const { isPending, error, data } = useQuery({
+    queryKey: ['releases', releaseSlug],
+    queryFn: () => fetchRelease(releaseSlug),
+  });
 
-  useEffect(() => {
-    fetchRelease(releaseSlug).then(setData);
-  }, [releaseSlug]);
-
-  if (!data) return <div>Loading...</div>;
+  if (isPending) return <div>Loading...</div>;
+  if (error) return <div>Error: {error.message}</div>;
 
   return (
     <div className="release-page">

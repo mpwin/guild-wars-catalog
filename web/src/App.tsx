@@ -5,7 +5,7 @@ import { Header } from './components/Header.tsx';
 import { Sidebar } from './components/Sidebar.tsx';
 import './App.css';
 
-function App() {
+export function App() {
   const [apiKey, setApiKey] = useState<string | null>(null);
 
   return (
@@ -16,5 +16,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

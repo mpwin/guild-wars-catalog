@@ -37,3 +37,7 @@ a {
     text-decoration: underline;
   }
 }
+
+input, button {
+  font: inherit;
+}

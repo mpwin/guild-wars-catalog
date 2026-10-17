@@ -1,0 +1,27 @@
+.api-key {
+  input {
+    border: none;
+    padding: 0 4px;
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    color: var(--orange);
+    cursor: pointer;
+    margin-left: 8px;
+    padding: 0;
+
+    &:hover {
+      background: var(--orange);
+      color: var(--background);
+    }
+
+    &::before {
+      content: "[";
+    }
+    &::after {
+      content: "]";
+    }
+  }
+}

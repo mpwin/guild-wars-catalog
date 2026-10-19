@@ -1,5 +1,6 @@
 use std::num::NonZeroU32;
 
+use domain::ApiKey;
 use governor::{DefaultDirectRateLimiter, Quota, RateLimiter};
 use reqwest::header;
 use serde::{Serialize, de::DeserializeOwned};
@@ -41,6 +42,21 @@ impl Client {
         self.client
             .get(format!("{GW2_API_BASE_URL}{path}"))
             .query(query)
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await
+    }
+
+    pub(crate) async fn get_authenticated<R>(&self, path: &str, key: &ApiKey) -> reqwest::Result<R>
+    where
+        R: DeserializeOwned,
+    {
+        self.limiter.until_ready().await;
+        self.client
+            .get(format!("{GW2_API_BASE_URL}{path}"))
+            .bearer_auth(key.as_str())
             .send()
             .await?
             .error_for_status()?

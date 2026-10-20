@@ -12,4 +12,9 @@
     margin: 0;
     padding: 0;
   }
+
+  li {
+    padding-left: 4ch;
+    text-indent: -4ch;
+  }
 }

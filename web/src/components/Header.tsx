@@ -13,7 +13,11 @@ export function Header({ apiKey, setApiKey }: HeaderProps) {
   return (
     <header className="header">
       <h1><Link to="/">Gron's Guild Wars Catalog</Link></h1>
-      {apiKey ? <ApiKeyStatus apiKey={apiKey} /> : <ApiKeyForm setApiKey={setApiKey} />}
+      {apiKey ? (
+        <ApiKeyStatus apiKey={apiKey} onRemove={() => setApiKey(null)} />
+      ) : (
+        <ApiKeyForm setApiKey={setApiKey} />
+      )}
     </header>
   );
 }

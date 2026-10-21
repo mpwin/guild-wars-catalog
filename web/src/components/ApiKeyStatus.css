@@ -2,4 +2,25 @@
   .account-name {
     color: var(--orange);
   }
+
+  button {
+    background: transparent;
+    border: none;
+    color: var(--grey);
+    cursor: pointer;
+    margin-left: 8px;
+    padding: 0;
+
+    &:hover {
+      background: var(--grey);
+      color: var(--background);
+    }
+
+    &::before {
+      content: "[";
+    }
+    &::after {
+      content: "]";
+    }
+  }
 }

@@ -16,6 +16,7 @@ const CollectionItem = z.discriminatedUnion('kind', [
   Achievement,
   Skin,
 ]);
+export type CollectionItem = z.infer<typeof CollectionItem>;
 
 export const CollectionDetails = z.object({
   name: z.string(),

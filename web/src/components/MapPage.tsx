@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { useAccount } from '../useAccount.ts';
+import { useApiKey } from '../useApiKey.ts';
 import { useRequiredParam } from '../useRequiredParam.ts';
 import { fetchMap } from '../api/map.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
@@ -12,6 +14,9 @@ export function MapPage() {
     queryFn: () => fetchMap(mapSlug),
   });
 
+  const { apiKey } = useApiKey();
+  const unlocks = useAccount(apiKey).data?.unlocks;
+
   if (isPending) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
 
@@ -20,7 +25,7 @@ export function MapPage() {
       <div className="header">
         <h2>{data.name}</h2>
       </div>
-      <CollectionGrid columns={data.collections} />
+      <CollectionGrid columns={data.collections} unlocks={unlocks} />
     </div>
   );
 }

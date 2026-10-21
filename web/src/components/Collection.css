@@ -17,4 +17,7 @@
     padding-left: 4ch;
     text-indent: -4ch;
   }
+
+  li.locked   { color: var(--grey); }
+  li.unlocked { color: var(--green); }
 }

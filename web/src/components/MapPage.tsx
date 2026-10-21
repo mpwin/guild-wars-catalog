@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { useRequiredParam } from '../params.ts';
+import { useRequiredParam } from '../useRequiredParam.ts';
 import { fetchMap } from '../api/map.ts';
 import { CollectionGrid } from './CollectionGrid.tsx';
 import './MapPage.css';

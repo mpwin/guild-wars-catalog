@@ -1,0 +1,5 @@
+.api-key-status {
+  .account-name {
+    color: var(--orange);
+  }
+}

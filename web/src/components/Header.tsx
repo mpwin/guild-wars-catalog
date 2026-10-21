@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import { ApiKeyForm } from './ApiKeyForm.tsx';
+import { ApiKeyStatus } from './ApiKeyStatus.tsx';
 import './Header.css';
 
 type HeaderProps = {
@@ -12,7 +13,7 @@ export function Header({ apiKey, setApiKey }: HeaderProps) {
   return (
     <header className="header">
       <h1><Link to="/">Gron's Guild Wars Catalog</Link></h1>
-      <ApiKeyForm apiKey={apiKey} setApiKey={setApiKey} />
+      {apiKey ? <ApiKeyStatus apiKey={apiKey} /> : <ApiKeyForm setApiKey={setApiKey} />}
     </header>
   );
 }

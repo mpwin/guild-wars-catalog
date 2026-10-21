@@ -13,8 +13,14 @@ export const Unlocks = z
   }));
 export type Unlocks = z.infer<typeof Unlocks>;
 
-export function fetchUnlocks(apiKey: string): Promise<Unlocks> {
-  return getJson('/api/account/unlocks', Unlocks, {
+export const Account = z.object({
+  name: z.string(),
+  unlocks: Unlocks,
+});
+export type Account = z.infer<typeof Account>;
+
+export function fetchAccount(apiKey: string): Promise<Account> {
+  return getJson('/api/account', Account, {
     headers: { Authorization: `Bearer ${apiKey}` },
   });
 }

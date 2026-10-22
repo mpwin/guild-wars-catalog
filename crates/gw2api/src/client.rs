@@ -34,7 +34,7 @@ impl Client {
         Ok(Self { client, limiter })
     }
 
-    pub async fn get<Q, R>(&self, path: &str, query: &Q) -> reqwest::Result<R>
+    pub(crate) async fn get<Q, R>(&self, path: &str, query: &Q) -> reqwest::Result<R>
     where
         Q: Serialize,
         R: DeserializeOwned,

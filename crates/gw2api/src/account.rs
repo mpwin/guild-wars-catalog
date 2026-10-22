@@ -1,10 +1,13 @@
 use domain::{ApiKey, achievement::AchievementId, skin::SkinId};
 use serde::Deserialize;
 
-use crate::client::Client;
+use crate::client::{AuthenticationError, Client};
 
 impl Client {
-    pub async fn account_achievements(&self, key: &ApiKey) -> reqwest::Result<Vec<AchievementId>> {
+    pub async fn account_achievements(
+        &self,
+        key: &ApiKey,
+    ) -> Result<Vec<AchievementId>, AuthenticationError> {
         let achievements: Vec<AccountAchievement> =
             self.get_authenticated("account/achievements", key).await?;
         Ok(achievements
@@ -14,7 +17,7 @@ impl Client {
             .collect())
     }
 
-    pub async fn account_skins(&self, key: &ApiKey) -> reqwest::Result<Vec<SkinId>> {
+    pub async fn account_skins(&self, key: &ApiKey) -> Result<Vec<SkinId>, AuthenticationError> {
         let ids: Vec<u32> = self.get_authenticated("account/skins", key).await?;
         Ok(ids.into_iter().map(SkinId).collect())
     }

@@ -2,8 +2,9 @@ use std::num::NonZeroU32;
 
 use domain::ApiKey;
 use governor::{DefaultDirectRateLimiter, Quota, RateLimiter};
-use reqwest::header;
+use reqwest::{StatusCode, header};
 use serde::{Serialize, de::DeserializeOwned};
+use thiserror::Error;
 
 const GW2_API_BASE_URL: &str = "https://api.guildwars2.com/v2/";
 const SCHEMA_VERSION: &str = "2025-08-29T01:00:00.000Z";
@@ -49,18 +50,37 @@ impl Client {
             .await
     }
 
-    pub(crate) async fn get_authenticated<R>(&self, path: &str, key: &ApiKey) -> reqwest::Result<R>
+    pub(crate) async fn get_authenticated<R>(
+        &self,
+        path: &str,
+        key: &ApiKey,
+    ) -> Result<R, AuthenticationError>
     where
         R: DeserializeOwned,
     {
         self.limiter.until_ready().await;
-        self.client
+        let response = self
+            .client
             .get(format!("{GW2_API_BASE_URL}{path}"))
             .bearer_auth(key.as_str())
             .send()
-            .await?
-            .error_for_status()?
-            .json()
-            .await
+            .await?;
+
+        if response.status() == StatusCode::UNAUTHORIZED {
+            return Err(AuthenticationError::InvalidKey);
+        }
+        Ok(response.error_for_status()?.json().await?)
     }
+}
+
+/// Distinguishes a rejected key from other request errors.
+#[derive(Error, Debug)]
+pub enum AuthenticationError {
+    #[error("the GW2 API rejected the key")]
+    InvalidKey,
+
+    /// Any error other than a rejected key.
+    /// get_authenticated() maps a 401 response to InvalidKey before error_for_status() runs.
+    #[error(transparent)]
+    Request(#[from] reqwest::Error),
 }

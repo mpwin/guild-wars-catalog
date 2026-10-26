@@ -18,7 +18,7 @@ export function ReleasePage() {
   const unlocks = useAccount(apiKey).data?.unlocks;
 
   if (isPending) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+  if (error) return <div className="error">Error: {error.message}</div>;
 
   return (
     <div className="release-page">

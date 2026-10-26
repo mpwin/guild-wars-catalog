@@ -23,12 +23,14 @@ export function ApiKeyStatus({ apiKey, onRemove }: ApiKeyStatusProps) {
 
 function status(account: UseQueryResult<Account>) {
   if (account.isPending) return 'Checking...';
-  if (account.isLoadingError) return errorMessage(account.error);
+  if (account.isLoadingError) {
+    return <span className="error">{errorMessage(account.error)}</span>;
+  }
 
   return (
     <>
       <span className="account-name">{account.data.name}</span>
-      {account.isRefetchError && <span> (!)</span>}
+      {account.isRefetchError && <span className="error"> (!)</span>}
     </>
   );
 }

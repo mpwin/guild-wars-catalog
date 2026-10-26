@@ -6,6 +6,16 @@ export async function getJson<T>(
   init?: RequestInit,
 ): Promise<T> {
   const response = await fetch(url, init);
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  if (!response.ok) throw new HttpError(response);
   return schema.parse(await response.json());
+}
+
+export class HttpError extends Error {
+  readonly status: number;
+
+  constructor(response: Response) {
+    super(`${response.status} ${response.statusText}`);
+    this.name = 'HttpError';
+    this.status = response.status;
+  }
 }

@@ -1,14 +1,16 @@
 import './ApiKeyForm.css';
 
 type ApiKeyFormProps = {
-  setApiKey: (apiKey: string | null) => void;
+  onSubmit: (apiKey: string) => void;
 };
 
-export function ApiKeyForm({ setApiKey }: ApiKeyFormProps) {
+export function ApiKeyForm({ onSubmit }: ApiKeyFormProps) {
   function submit(data: FormData) {
     const raw = data.get('apiKey');
-    const key = typeof raw === 'string' ? parseApiKey(raw) : null;
-    setApiKey(key);
+    if (typeof raw !== 'string') return;
+
+    const key = parseApiKey(raw);
+    if (key) onSubmit(key);
   }
 
   return (

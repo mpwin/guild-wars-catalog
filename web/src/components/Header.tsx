@@ -16,7 +16,7 @@ export function Header({ apiKey, setApiKey }: HeaderProps) {
       {apiKey ? (
         <ApiKeyStatus apiKey={apiKey} onRemove={() => setApiKey(null)} />
       ) : (
-        <ApiKeyForm setApiKey={setApiKey} />
+        <ApiKeyForm onSubmit={setApiKey} />
       )}
     </header>
   );

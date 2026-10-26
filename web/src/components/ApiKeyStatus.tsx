@@ -1,6 +1,7 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 
 import type { Account } from '../api/account.ts';
+import { HttpError } from '../api/fetch.ts';
 import { useAccount } from '../useAccount.ts';
 import './ApiKeyStatus.css';
 
@@ -22,9 +23,21 @@ export function ApiKeyStatus({ apiKey, onRemove }: ApiKeyStatusProps) {
 
 function status(account: UseQueryResult<Account>) {
   if (account.isPending) return 'Checking...';
-  if (account.isError) return `Error: ${account.error.message}`;
+  if (account.isError) return errorMessage(account.error);
 
   return (
     <span className="account-name">{account.data.name}</span>
   );
+}
+
+function errorMessage(error: Error): string {
+  if (error instanceof HttpError) {
+    switch (error.status) {
+      case 401:
+        return 'Invalid API key';
+      case 502:
+        return 'GW2 API request failed';
+    }
+  }
+  return `Error: ${error.message}`;
 }

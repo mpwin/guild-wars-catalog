@@ -20,4 +20,5 @@
 
   li.locked   { color: var(--grey); }
   li.unlocked { color: var(--green); }
+  li.unknown  { color: var(--red); }
 }

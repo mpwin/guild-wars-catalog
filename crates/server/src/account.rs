@@ -11,7 +11,10 @@ use axum_extra::{
     headers::{Authorization, authorization::Bearer},
 };
 use domain::{ApiKey, ApiKeyError};
-use gw2api::client::{AuthenticationError, Client};
+use gw2api::{
+    client::{AuthenticationError, Client},
+    token_info::Permission,
+};
 use serde::Serialize;
 
 pub(crate) async fn get_account(
@@ -19,19 +22,54 @@ pub(crate) async fn get_account(
     TypedHeader(Authorization(bearer)): TypedHeader<Authorization<Bearer>>,
 ) -> Result<Json<Account>, AccountError> {
     let key = ApiKey::new(bearer.token())?;
+    let permissions = gw2api_client.token_info(&key).await?;
     let (name, achievements, skins) = tokio::try_join!(
         gw2api_client.account_name(&key),
-        gw2api_client.account_achievements(&key),
-        gw2api_client.account_skins(&key),
+        achievement_unlocks(&gw2api_client, &key, &permissions),
+        skin_unlocks(&gw2api_client, &key, &permissions),
     )?;
 
     Ok(Json(Account {
         name,
         unlocks: Unlocks {
-            achievements: achievements.into_iter().map(|id| id.0).collect(),
-            skins: skins.into_iter().map(|id| id.0).collect(),
+            achievements,
+            skins,
         },
     }))
+}
+
+async fn achievement_unlocks(
+    client: &Client,
+    key: &ApiKey,
+    permissions: &[Permission],
+) -> Result<UnlockedIds, AuthenticationError> {
+    if !permissions.contains(&Permission::Progression) {
+        return Ok(UnlockedIds::MissingPermission {
+            permission: Permission::Progression,
+        });
+    }
+
+    let ids = client.account_achievements(key).await?;
+    Ok(UnlockedIds::Available {
+        ids: ids.into_iter().map(|id| id.0).collect(),
+    })
+}
+
+async fn skin_unlocks(
+    client: &Client,
+    key: &ApiKey,
+    permissions: &[Permission],
+) -> Result<UnlockedIds, AuthenticationError> {
+    if !permissions.contains(&Permission::Unlocks) {
+        return Ok(UnlockedIds::MissingPermission {
+            permission: Permission::Unlocks,
+        });
+    }
+
+    let ids = client.account_skins(key).await?;
+    Ok(UnlockedIds::Available {
+        ids: ids.into_iter().map(|id| id.0).collect(),
+    })
 }
 
 #[derive(Serialize)]
@@ -42,8 +80,15 @@ pub(crate) struct Account {
 
 #[derive(Serialize)]
 pub(crate) struct Unlocks {
-    achievements: Vec<u32>,
-    skins: Vec<u32>,
+    achievements: UnlockedIds,
+    skins: UnlockedIds,
+}
+
+#[derive(Serialize)]
+#[serde(tag = "status")]
+pub(crate) enum UnlockedIds {
+    Available { ids: Vec<u32> },
+    MissingPermission { permission: Permission },
 }
 
 pub(crate) enum AccountError {

@@ -1,5 +1,5 @@
 use domain::ApiKey;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::client::{AuthenticationError, Client};
 
@@ -15,7 +15,7 @@ struct TokenInfo {
     permissions: Vec<Permission>,
 }
 
-#[derive(Deserialize)]
+#[derive(Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum Permission {
     Progression,

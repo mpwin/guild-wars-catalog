@@ -1,5 +1,5 @@
 import type { CollectionDetails, CollectionItem } from '../api/collection.ts';
-import type { Unlocks } from '../api/account.ts';
+import type { UnlockedIds, Unlocks } from '../api/account.ts';
 import './Collection.css';
 
 type CollectionProps = {
@@ -22,15 +22,21 @@ export function Collection({ collection, unlocks }: CollectionProps) {
   );
 }
 
-type UnlockStatus = 'none' | 'locked' | 'unlocked';
+type UnlockStatus = 'none' | 'locked' | 'unlocked' | 'unknown';
 
 function unlockStatus(item: CollectionItem, unlocks: Unlocks | undefined): UnlockStatus {
   if (!unlocks) return 'none';
 
+  const unlockedIds = unlockedIdsFor(item, unlocks);
+  if (unlockedIds.status === 'MissingPermission') return 'unknown';
+  return unlockedIds.ids.has(item.id) ? 'unlocked' : 'locked';
+}
+
+function unlockedIdsFor(item: CollectionItem, unlocks: Unlocks): UnlockedIds {
   switch (item.kind) {
     case 'Achievement':
-      return unlocks.achievements.has(item.id) ? 'unlocked' : 'locked';
+      return unlocks.achievements;
     case 'Skin':
-      return unlocks.skins.has(item.id) ? 'unlocked' : 'locked';
+      return unlocks.skins;
   }
 }

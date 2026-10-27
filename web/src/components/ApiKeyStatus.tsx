@@ -41,7 +41,7 @@ function errorMessage(error: Error): string {
       case 401:
         return 'Invalid API key';
       case 502:
-        return 'GW2 API request failed';
+        return 'GW2 API is unavailable';
     }
   }
   return `Error: ${error.message}`;

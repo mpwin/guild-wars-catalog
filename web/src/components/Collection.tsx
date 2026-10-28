@@ -1,5 +1,6 @@
 import type { CollectionDetails, CollectionItem } from '../api/collection.ts';
 import type { UnlockedIds, Unlocks } from '../api/account.ts';
+import { HoverBox } from './HoverBox.tsx';
 import './Collection.css';
 
 type CollectionProps = {
@@ -14,7 +15,7 @@ export function Collection({ collection, unlocks }: CollectionProps) {
       <ul>
         {collection.items.map((item) => (
           <li key={`${item.kind}-${item.id}`} className={unlockStatus(item, unlocks)}>
-            {item.name}
+            <HoverBox content={item.name}>{item.name}</HoverBox>
           </li>
         ))}
       </ul>

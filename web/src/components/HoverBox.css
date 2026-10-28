@@ -1,0 +1,26 @@
+.hover-box {
+  anchor-name: --hover-box;
+  anchor-scope: --hover-box;
+
+  .hover-box-popup {
+    display: none;
+    position: fixed;
+    position-anchor: --hover-box;
+    position-area: left;
+    position-try-fallbacks: flip-inline;
+
+    background: rgb(40, 40, 40);
+    border: 2px solid var(--grey);
+    margin-right: 1ch;
+    max-width: 40ch;
+    padding: 0.75rem 1.25rem;
+    pointer-events: none;
+    text-indent: 0;
+    width: max-content;
+    z-index: 1;
+  }
+
+  &:hover .hover-box-popup {
+    display: block;
+  }
+}

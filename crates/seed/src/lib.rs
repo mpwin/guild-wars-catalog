@@ -31,10 +31,10 @@ pub fn all(dir: &Path) -> anyhow::Result<Vec<Document>> {
 }
 
 fn read(path: &Path) -> anyhow::Result<Document> {
-    let text: String = fs::read_to_string(path)
-        .with_context(|| format!("reading {}", path.display()))?;
-    let document: Document = serde_yaml_ng::from_str(&text)
-        .with_context(|| format!("parsing {}", path.display()))?;
+    let text: String =
+        fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?;
+    let document: Document =
+        serde_yaml_ng::from_str(&text).with_context(|| format!("parsing {}", path.display()))?;
     Ok(document)
 }
 

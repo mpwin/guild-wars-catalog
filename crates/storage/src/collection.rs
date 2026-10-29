@@ -40,17 +40,17 @@ pub(crate) async fn for_map(pool: &PgPool, slug: &str) -> sqlx::Result<Vec<Colle
     with_items(pool, rows).await
 }
 
-async fn with_items(
-    pool: &PgPool,
-    rows: Vec<CollectionRow>,
-) -> sqlx::Result<Vec<CollectionGroup>> {
+async fn with_items(pool: &PgPool, rows: Vec<CollectionRow>) -> sqlx::Result<Vec<CollectionGroup>> {
     let mut groups: BTreeMap<i32, Vec<CollectionDetails>> = BTreeMap::new();
     for row in rows {
         let items = items_for_collection(pool, row.id).await?;
-        groups.entry(row.group_number).or_default().push(CollectionDetails {
-            name: row.name,
-            items: items,
-        });
+        groups
+            .entry(row.group_number)
+            .or_default()
+            .push(CollectionDetails {
+                name: row.name,
+                items: items,
+            });
     }
     Ok(groups.into_values().collect())
 }
@@ -88,14 +88,23 @@ async fn items_for_collection(
         .into_iter()
         .map(|item| match item.kind.as_str() {
             "Achievement" => CollectionItemDetails::Achievement {
-                id: item.achievement_id.expect("achievement_id should be present"),
-                name: item.achievement_name.expect("achievement_name should be present"),
+                id: item
+                    .achievement_id
+                    .expect("achievement_id should be present"),
+                name: item
+                    .achievement_name
+                    .expect("achievement_name should be present"),
                 requirement: item.achievement_requirement.unwrap(),
             },
             "Skin" => CollectionItemDetails::Skin {
                 id: item.skin_id.expect("skin_id should be present"),
                 name: item.skin_name.expect("skin_name should be present"),
-                details: skin_details(item.skin_kind, item.weapon_kind, item.armor_slot, item.armor_weight),
+                details: skin_details(
+                    item.skin_kind,
+                    item.weapon_kind,
+                    item.armor_slot,
+                    item.armor_weight,
+                ),
             },
             kind => panic!("collection_items.kind holds an unknown value: {kind}"),
         })
@@ -186,8 +195,16 @@ pub struct CollectionDetails {
 #[derive(Serialize)]
 #[serde(tag = "kind")]
 pub enum CollectionItemDetails {
-    Achievement { id: i64, name: String, requirement: String },
-    Skin { id: i64, name: String, details: SkinDetails },
+    Achievement {
+        id: i64,
+        name: String,
+        requirement: String,
+    },
+    Skin {
+        id: i64,
+        name: String,
+        details: SkinDetails,
+    },
 }
 
 #[derive(Serialize)]

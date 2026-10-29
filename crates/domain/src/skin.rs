@@ -13,7 +13,10 @@ pub struct SkinId(pub u32);
 #[derive(Debug)]
 pub enum SkinKind {
     Weapon(WeaponKind),
-    Armor { slot: ArmorSlot, weight: ArmorWeight },
+    Armor {
+        slot: ArmorSlot,
+        weight: ArmorWeight,
+    },
     Back,
 }
 

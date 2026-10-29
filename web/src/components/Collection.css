@@ -21,4 +21,13 @@
   li.locked   { color: var(--grey); }
   li.unlocked { color: var(--green); }
   li.unknown  { color: var(--red); }
+
+  .item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1ch;
+
+    .item-kind        { color: var(--purple); }
+    .item-description { color: var(--grey); }
+  }
 }

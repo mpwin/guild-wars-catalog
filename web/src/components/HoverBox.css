@@ -1,6 +1,7 @@
 .hover-box {
   anchor-name: --hover-box;
   anchor-scope: --hover-box;
+  display: inline;
 
   .hover-box-popup {
     display: none;

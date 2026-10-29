@@ -65,7 +65,12 @@ async fn items_for_collection(
                    collection_items.achievement_id,
                    collection_items.skin_id,
                    achievements.name AS "achievement_name?",
-                   skins.name        AS "skin_name?"
+                   achievements.requirement AS "achievement_requirement?",
+                   skins.name AS "skin_name?",
+                   skins.kind AS "skin_kind?",
+                   skins.weapon_kind AS "weapon_kind?",
+                   skins.armor_slot AS "armor_slot?",
+                   skins.armor_weight AS "armor_weight?"
         FROM       collection_items
         LEFT JOIN  achievements
                    ON achievements.id = collection_items.achievement_id
@@ -85,10 +90,12 @@ async fn items_for_collection(
             "Achievement" => CollectionItemDetails::Achievement {
                 id: item.achievement_id.expect("achievement_id should be present"),
                 name: item.achievement_name.expect("achievement_name should be present"),
+                requirement: item.achievement_requirement.unwrap(),
             },
             "Skin" => CollectionItemDetails::Skin {
                 id: item.skin_id.expect("skin_id should be present"),
                 name: item.skin_name.expect("skin_name should be present"),
+                details: skin_details(item.skin_kind, item.weapon_kind, item.armor_slot, item.armor_weight),
             },
             kind => panic!("collection_items.kind holds an unknown value: {kind}"),
         })
@@ -179,8 +186,16 @@ pub struct CollectionDetails {
 #[derive(Serialize)]
 #[serde(tag = "kind")]
 pub enum CollectionItemDetails {
-    Achievement { id: i64, name: String },
-    Skin { id: i64, name: String },
+    Achievement { id: i64, name: String, requirement: String },
+    Skin { id: i64, name: String, details: SkinDetails },
+}
+
+#[derive(Serialize)]
+#[serde(tag = "kind")]
+pub enum SkinDetails {
+    Weapon { weapon: String },
+    Armor { slot: String, weight: String },
+    Back,
 }
 
 struct CollectionRow {
@@ -235,5 +250,25 @@ fn skin_id(item: &CollectionItem) -> Option<i64> {
         Some(id.0 as i64)
     } else {
         None
+    }
+}
+
+fn skin_details(
+    kind: Option<String>,
+    weapon_kind: Option<String>,
+    armor_slot: Option<String>,
+    armor_weight: Option<String>,
+) -> SkinDetails {
+    match kind.as_deref() {
+        Some("Weapon") => SkinDetails::Weapon {
+            weapon: weapon_kind.expect("skins.weapon_kind should be present"),
+        },
+        Some("Armor") => SkinDetails::Armor {
+            slot: armor_slot.expect("skins.armor_slot should be present"),
+            weight: armor_weight.expect("skins.armor_weight should be present"),
+        },
+        Some("Back") => SkinDetails::Back,
+        Some(kind) => panic!("skins.kind holds an unknown value: {kind}"),
+        None => panic!("skins.kind should be present"),
     }
 }

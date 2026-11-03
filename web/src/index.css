@@ -44,6 +44,5 @@ input, button {
   font: inherit;
 }
 
-.error {
-  color: var(--red);
-}
+.error   { color: var(--red); }
+.warning { color: var(--yellow); }

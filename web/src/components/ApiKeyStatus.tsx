@@ -3,6 +3,7 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import type { Account } from '../api/account.ts';
 import { HttpError } from '../api/fetch.ts';
 import { useAccount } from '../useAccount.ts';
+import { HoverBox } from './HoverBox.tsx';
 import './ApiKeyStatus.css';
 
 type ApiKeyStatusProps = {
@@ -11,27 +12,63 @@ type ApiKeyStatusProps = {
 };
 
 export function ApiKeyStatus({ apiKey, onRemove }: ApiKeyStatusProps) {
-  const account = useAccount(apiKey);
+  const accountQuery = useAccount(apiKey);
 
   return (
     <div className="api-key-status">
-      {status(account)}
+      {accountStatus(accountQuery)}
       <button onClick={onRemove}>X</button>
     </div>
   );
 }
 
-function status(account: UseQueryResult<Account>) {
-  if (account.isPending) return 'Checking...';
-  if (account.isLoadingError) {
-    return <span className="error">{errorMessage(account.error)}</span>;
+function accountStatus(accountQuery: UseQueryResult<Account>) {
+  if (accountQuery.isPending) return 'Checking...';
+  if (accountQuery.isLoadingError) {
+    return <span className="error">{errorMessage(accountQuery.error)}</span>;
   }
+
+  const warnings = accountWarnings(accountQuery.data, accountQuery.isRefetchError);
 
   return (
     <>
-      <span className="account-name">{account.data.name}</span>
-      {account.isRefetchError && <span className="error"> (!)</span>}
+      {warnings.length > 0 && (
+        <HoverBox content={<WarningList warnings={warnings} />}>
+          <span className="account-warning warning">(!)</span>
+        </HoverBox>
+      )}
+      <span className="account-name">{accountQuery.data.name}</span>
     </>
+  );
+}
+
+function accountWarnings(account: Account, isRefetchError: boolean): string[] {
+  const warnings: string[] = [];
+  const { achievements, skins } = account.unlocks;
+
+  if (achievements.status === 'MissingPermission') {
+    warnings.push(`Missing permission: ${achievements.permission}\n(achievements)`);
+  }
+  if (skins.status === 'MissingPermission') {
+    warnings.push(`Missing permission: ${skins.permission}\n(skins)`);
+  }
+  if (isRefetchError) {
+    warnings.push('Account data refresh failed.\nUnlocks may be out of date.');
+  }
+  return warnings;
+}
+
+type WarningListProps = {
+  warnings: string[];
+};
+
+function WarningList({ warnings }: WarningListProps) {
+  return (
+    <ul className="warning-list">
+      {warnings.map((warning) => (
+        <li key={warning}>{warning}</li>
+      ))}
+    </ul>
   );
 }
 

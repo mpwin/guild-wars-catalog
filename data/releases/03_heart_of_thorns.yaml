@@ -332,8 +332,22 @@ maps:
   - name: Dragon's Stand
     slug: dragons-stand
     collections:
-      - name: Map Achievements
+      - name: "Heart of Thorns ~ Act 4"
         group: 1
+        items:
+          - !achv 2397 # Heart of Thorns Act IV Mastery
+          - !achv 2521 # Air Superiority
+          - !achv 2577 # Bitter Harvest
+          - !achv 2357 # Dream Warrior
+          - !achv 2197 # Flights of Fancy
+          - !achv 2472 # Hearts and Minds
+          - !achv 2562 # Line of Fire
+          - !achv 2419 # Migraine
+          - !achv 6586 # Unblighted
+          - !achv 2403 # Untethered
+
+      - name: Map Achievements
+        group: 2
         items:
           - !achv 2538 # "Dragonrender" Strongbox
           - !achv 2515 # "Legacy of Owl" Strongbox
@@ -364,3 +378,46 @@ maps:
           - !achv 2401 # Sum Viewer
           - !achv 2595 # Tamer of Wyverns
           - !achv 2387 # Wallowing Whiz
+
+      - name: Plated Weapons
+        group: 3
+        items:
+          - !skin 6434 # Axe
+          - !skin 6462 # Dagger
+          - !skin 6417 # Focus
+          - !skin 6425 # Greatsword
+          - !skin 6500 # Hammer
+          - !skin 6448 # Longbow
+          - !skin 6274 # Mace
+          - !skin 6468 # Pistol
+          - !skin 6195 # Rifle
+          - !skin 6255 # Scepter
+          - !skin 6348 # Shield
+          - !skin 6196 # Short Bow
+          - !skin 6193 # Staff
+          - !skin 6486 # Sword
+          - !skin 6176 # Torch
+          - !skin 6438 # Warhorn
+
+      - name: Leystone Armor
+        group: 3
+        items:
+          - !achv 2190 # Leystone Armor
+          - !skin 6248 # Heavy  | Helm
+          - !skin 6151 # Heavy  | Shoulders
+          - !skin 6185 # Heavy  | Chest
+          - !skin 6426 # Heavy  | Gloves
+          - !skin 6241 # Heavy  | Leggings
+          - !skin 6420 # Heavy  | Boots
+          - !skin 6317 # Medium | Helm
+          - !skin 6354 # Medium | Shoulders
+          - !skin 6154 # Medium | Chest
+          - !skin 6232 # Medium | Gloves
+          - !skin 6146 # Medium | Leggings
+          - !skin 6148 # Medium | Boots
+          - !skin 6339 # Light  | Helm
+          - !skin 6332 # Light  | Shoulders
+          - !skin 6433 # Light  | Chest
+          - !skin 6308 # Light  | Gloves
+          - !skin 6436 # Light  | Leggings
+          - !skin 6315 # Light  | Boots

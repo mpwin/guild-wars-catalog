@@ -234,6 +234,24 @@ maps:
   - name: Tangled Depths
     slug: tangled-depths
     collections:
+      - name: "Heart of Thorns ~ Act 3"
+        group: 1
+        items:
+          - !achv 2364 # Heart of Thorns Act III Mastery
+          - !achv 2176 # An Ignoble End
+          - !achv 2443 # Buried Insight
+          - !achv 2513 # Chak Killer -- Beginner
+          - !achv 2497 # Chak Killer -- Expert
+          - !achv 2444 # Chak Killer -- Master
+          - !achv 2551 # Cleaning House
+          - !achv 2589 # New Horizons
+          - !achv 2531 # Roots of Terror
+          - !achv 2392 # Sign Cutting
+          - !achv 2619 # The Dark Path
+          - !achv 2635 # The Pit of Despair
+          - !achv 2271 # The Troll Road
+          - !achv 2581 # The Way In
+
       - name: Mastery Insights
         group: 1
         items:
@@ -244,7 +262,7 @@ maps:
           - !achv 2349 # Tangled Depths Insight: Twisting Viaduct
 
       - name: Map Achievements
-        group: 1
+        group: 2
         items:
           - !achv 2365 # "Cryptonym" Strongbox
           - !achv 2446 # "Plains of Golghein" Strongbox
@@ -292,7 +310,7 @@ maps:
           - !achv 2186 # Triple Mordrem Takedown
 
       - name: Chak Weapons
-        group: 2
+        group: 3
         items:
           - !skin 6407 # Axe
           - !skin 6221 # Dagger

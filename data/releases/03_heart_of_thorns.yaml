@@ -135,6 +135,25 @@ maps:
   - name: Auric Basin
     slug: auric-basin
     collections:
+      - name: "Heart of Thorns ~ Act 2"
+        group: 1
+        items:
+          - !achv 2509 # Heart of Thorns Act II Mastery
+          - !achv 2537 # Avoid Traps
+          - !achv 2627 # City of Hope
+          - !achv 2195 # Deathless Escape
+          - !achv 2504 # Flawless Escape
+          - !achv 2488 # Leave It to Me
+          - !achv 2600 # Mordremoth Usurper
+          - !achv 2205 # Mushroom Conservationist
+          - !achv 2421 # Never Say Die
+          - !achv 2225 # No More Time
+          - !achv 2525 # Predatory Prey
+          - !achv 2320 # Prized Possessions
+          - !achv 2501 # Strange Observations
+          - !achv 2527 # The Predator's Path
+          - !achv 2348 # Wild Dragon Chase
+
       - name: Mastery Insights
         group: 1
         items:
@@ -148,7 +167,7 @@ maps:
           - !achv 2612 # Auric Basin Insight: The Falls
 
       - name: Map Achievements
-        group: 1
+        group: 2
         items:
           - !achv 2565 # "Endurance" Strongbox
           - !achv 2512 # "Obsidian Triumph" Strongbox
@@ -186,8 +205,14 @@ maps:
           - !achv 2194 # Vinetooth Hunter
           - !achv 2516 # Where Exalted Dare
 
+      - name: Rare Collection
+        group: 3
+        items:
+          - !achv 2442 # Luminate's Backplate
+          - !skin 6279 # Auric Backplate
+
       - name: Auric Weapons
-        group: 2
+        group: 3
         items:
           - !skin 6153 # Axe
           - !skin 6322 # Dagger

@@ -2,30 +2,35 @@ release:
   name: Heart of Thorns
   slug: heart-of-thorns
   collections:
-    - name: Reclaimed Weapons
-      group: 1
-      items:
-        - !skin 5896 # Axe
-        - !skin 5897 # Dagger
-        - !skin 5940 # Focus
-        - !skin 5941 # Greatsword
-        - !skin 5917 # Hammer
-        - !skin 5928 # Longbow
-        - !skin 5892 # Mace
-        - !skin 5908 # Pistol
-        - !skin 5949 # Rifle
-        - !skin 5938 # Scepter
-        - !skin 5944 # Shield
-        - !skin 5925 # Short Bow
-        - !skin 5950 # Staff
-        - !skin 5922 # Sword
-        - !skin 5946 # Torch
-        - !skin 5893 # Warhorn
 
 maps:
   - name: Verdant Brink
     slug: verdant-brink
     collections:
+      - name: "Heart of Thorns ~ Act 1"
+        group: 1
+        items:
+          - !achv 2314 # Heart of Thorns Act I Mastery
+          - !achv 2219 # Artful Dodger
+          - !achv 2587 # Conservation of Resources
+          - !achv 2469 # Dug In
+          - !achv 2440 # Establishing a Foothold
+          - !achv 2178 # In Their Footsteps
+          - !achv 2287 # Is A Good Offense
+          - !achv 2639 # My Friends, the Smiths
+          - !achv 2632 # Now That's a Fungus
+          - !achv 2301 # Peer Review
+          - !achv 2201 # Prisoners of the Dragon
+          - !achv 2185 # Rally to Maguuma
+          - !achv 2361 # Search and Rescue
+          - !achv 2466 # Stick the Landing
+          - !achv 2196 # Sylvari Solidarity
+          - !achv 2616 # The Best Defense
+          - !achv 2315 # The Jungle Provides
+          - !achv 2264 # Torn from the Sky
+          - !achv 2174 # Totems of the Itzel
+          - !achv 2254 # Weed Whacker
+
       - name: Mastery Insights
         group: 1
         items:
@@ -40,7 +45,7 @@ maps:
           - !achv 2145 # Verdant Brink Insight: Thistlevine Ravine
 
       - name: Map Achievements
-        group: 1
+        group: 2
         items:
           - !achv 2631 # "Faren's Flyer" Strongbox
           - !achv 2249 # "Glory of Tyria" Strongbox
@@ -85,8 +90,28 @@ maps:
           - !achv 2570 # The Most Dangerous Game
           - !achv 2563 # Wartime Sommelier
 
+      - name: Reclaimed Weapons
+        group: 3
+        items:
+          - !skin 5896 # Axe
+          - !skin 5897 # Dagger
+          - !skin 5940 # Focus
+          - !skin 5941 # Greatsword
+          - !skin 5917 # Hammer
+          - !skin 5928 # Longbow
+          - !skin 5892 # Mace
+          - !skin 5908 # Pistol
+          - !skin 5949 # Rifle
+          - !skin 5938 # Scepter
+          - !skin 5944 # Shield
+          - !skin 5925 # Short Bow
+          - !skin 5950 # Staff
+          - !skin 5922 # Sword
+          - !skin 5946 # Torch
+          - !skin 5893 # Warhorn
+
       - name: Bladed Armor
-        group: 2
+        group: 3
         items:
           - !skin 6338 # Heavy  | Helm
           - !skin 6428 # Heavy  | Shoulders

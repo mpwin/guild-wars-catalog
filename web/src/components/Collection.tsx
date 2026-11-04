@@ -13,11 +13,14 @@ export function Collection({ collection, unlocks }: CollectionProps) {
     <section className="collection">
       <h3>{collection.name}</h3>
       <ul>
-        {collection.items.map((item) => (
-          <li key={`${item.kind}-${item.id}`} className={unlockStatus(item, unlocks)}>
-            <HoverBox content={<ItemDetails item={item} />}>{item.name}</HoverBox>
-          </li>
-        ))}
+        {collection.items.map((item) => {
+          const status = unlockStatus(item, unlocks);
+          return (
+            <li key={`${item.kind}-${item.id}`} className={status}>
+              <HoverBox content={<ItemDetails item={item} status={status} />}>{item.name}</HoverBox>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -44,13 +47,17 @@ function unlockedIdsFor(item: CollectionItem, unlocks: Unlocks): UnlockedIds {
 
 type ItemDetailsProps = {
   item: CollectionItem;
+  status: UnlockStatus;
 };
 
-function ItemDetails({ item }: ItemDetailsProps) {
+function ItemDetails({ item, status }: ItemDetailsProps) {
   switch (item.kind) {
     case 'Achievement':
       return (
         <div className="item-details">
+          {status === 'unknown' && (
+            <div className="warning">(!) Missing permission</div>
+          )}
           <div className="item-kind">{item.kind}</div>
           <div>{item.name}</div>
           <div className="item-description">{item.requirement}</div>
@@ -59,6 +66,9 @@ function ItemDetails({ item }: ItemDetailsProps) {
     case 'Skin':
       return (
         <div className="item-details">
+          {status === 'unknown' && (
+            <div className="warning">(!) Missing permission</div>
+          )}
           <div className="item-kind">{item.kind}</div>
           <div>{item.name}</div>
           <div className="item-description">{skinDescription(item.details)}</div>

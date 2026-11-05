@@ -38,11 +38,8 @@ async fn main() -> anyhow::Result<()> {
     match args.command {
         Command::Fetch { target } => match target {
             Target::Achievements => {
-                let fetched = fetch::achievements(&client, &db).await?;
-                println!(
-                    "Achievements saved: {}, skipped: {}",
-                    fetched.saved, fetched.skipped
-                );
+                let saved = fetch::achievements(&client, &db).await?;
+                println!("Achievements saved: {}", saved.0);
             }
             Target::Skins => {
                 let fetched = fetch::skins(&client, &db).await?;

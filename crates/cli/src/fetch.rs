@@ -1,23 +1,17 @@
 use gw2api::client::Client;
 use storage::db::Db;
 
-pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
+pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<Saved> {
     let ids = client.achievement_ids().await?;
     let mut saved = 0;
-    let mut skipped = 0;
 
     for batch in ids.chunks(200) {
         for achievement in client.achievements(batch).await? {
-            match gw2api::achievement::import(achievement) {
-                Some(achievement) => {
-                    db.save_achievement(&achievement).await?;
-                    saved += 1;
-                }
-                None => skipped += 1,
-            }
+            db.save_achievement(&achievement).await?;
+            saved += 1;
         }
     }
-    Ok(Fetched { saved, skipped })
+    Ok(Saved(saved))
 }
 
 pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
@@ -38,6 +32,8 @@ pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
     }
     Ok(Fetched { saved, skipped })
 }
+
+pub struct Saved(pub u32);
 
 pub struct Fetched {
     pub saved: u32,

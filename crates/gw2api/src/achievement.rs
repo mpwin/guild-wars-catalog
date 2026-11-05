@@ -1,6 +1,8 @@
+use domain::{
+    Name,
+    achievement::{Achievement, AchievementId},
+};
 use serde::Deserialize;
-
-use domain::achievement::AchievementId;
 
 use crate::client::Client;
 
@@ -16,28 +18,29 @@ impl Client {
             .map(|id| id.0.to_string())
             .collect::<Vec<_>>()
             .join(",");
-        self.get("achievements", &[("ids", ids)]).await
+        let achievements: Vec<ApiAchievement> = self.get("achievements", &[("ids", ids)]).await?;
+        Ok(achievements.into_iter().filter_map(import).collect())
     }
 }
 
-#[derive(Deserialize)]
-pub struct Achievement {
-    id: u32,
-    name: String,
-    description: String,
-    requirement: String,
-}
-
-pub fn import(achievement: Achievement) -> Option<domain::achievement::Achievement> {
+fn import(achievement: ApiAchievement) -> Option<Achievement> {
     let id = AchievementId(achievement.id);
-    let name = domain::Name::new(&achievement.name).ok()?;
+    let name = Name::new(&achievement.name).ok()?;
     let description = achievement.description;
     let requirement = achievement.requirement;
 
-    Some(domain::achievement::Achievement {
+    Some(Achievement {
         id,
         name,
         description,
         requirement,
     })
+}
+
+#[derive(Deserialize)]
+struct ApiAchievement {
+    id: u32,
+    name: String,
+    description: String,
+    requirement: String,
 }

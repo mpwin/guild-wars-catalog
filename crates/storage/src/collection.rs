@@ -250,6 +250,7 @@ fn map_slug<'a>(owner: &Owner<'a>) -> Option<&'a str> {
 fn item_kind(item: &CollectionItem) -> &'static str {
     match item {
         CollectionItem::Achievement(_) => "Achievement",
+        CollectionItem::Mini(_) => "Mini",
         CollectionItem::Skin(_) => "Skin",
     }
 }

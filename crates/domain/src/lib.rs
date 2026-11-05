@@ -1,6 +1,7 @@
 pub mod achievement;
 pub mod collection;
 pub mod map;
+pub mod mini;
 pub mod release;
 pub mod skin;
 

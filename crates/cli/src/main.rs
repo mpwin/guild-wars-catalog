@@ -42,11 +42,8 @@ async fn main() -> anyhow::Result<()> {
                 println!("Achievements saved: {}", saved.0);
             }
             Target::Skins => {
-                let fetched = fetch::skins(&client, &db).await?;
-                println!(
-                    "Skins saved: {}, skipped: {}",
-                    fetched.saved, fetched.skipped
-                );
+                let saved = fetch::skins(&client, &db).await?;
+                println!("Skins saved: {}", saved.0);
             }
         },
         Command::Load => {

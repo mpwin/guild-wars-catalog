@@ -14,28 +14,17 @@ pub async fn achievements(client: &Client, db: &Db) -> anyhow::Result<Saved> {
     Ok(Saved(saved))
 }
 
-pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<Fetched> {
-    let skin_ids = client.skin_ids().await?;
+pub async fn skins(client: &Client, db: &Db) -> anyhow::Result<Saved> {
+    let ids = client.skin_ids().await?;
     let mut saved = 0;
-    let mut skipped = 0;
 
-    for batch in skin_ids.chunks(200) {
+    for batch in ids.chunks(200) {
         for skin in client.skins(batch).await? {
-            match gw2api::skin::import(skin) {
-                Some(skin) => {
-                    db.save_skin(&skin).await?;
-                    saved += 1;
-                }
-                None => skipped += 1,
-            }
+            db.save_skin(&skin).await?;
+            saved += 1;
         }
     }
-    Ok(Fetched { saved, skipped })
+    Ok(Saved(saved))
 }
 
 pub struct Saved(pub u32);
-
-pub struct Fetched {
-    pub saved: u32,
-    pub skipped: u32,
-}

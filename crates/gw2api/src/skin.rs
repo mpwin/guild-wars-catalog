@@ -1,6 +1,8 @@
+use domain::{
+    Name,
+    skin::{Skin, SkinId},
+};
 use serde::{Deserialize, de::IgnoredAny};
-
-use domain::skin::SkinId;
 
 use crate::client::Client;
 
@@ -16,12 +18,82 @@ impl Client {
             .map(|id| id.0.to_string())
             .collect::<Vec<_>>()
             .join(",");
-        self.get("skins", &[("ids", ids)]).await
+        let skins: Vec<ApiSkin> = self.get("skins", &[("ids", ids)]).await?;
+        Ok(skins.into_iter().filter_map(import).collect())
+    }
+}
+
+fn import(skin: ApiSkin) -> Option<Skin> {
+    let id = SkinId(skin.id);
+    let name = Name::new(&skin.name).ok()?;
+    let kind = match skin.kind {
+        Kind::Weapon(details) => domain::skin::SkinKind::Weapon(weapon(details.kind)?),
+        Kind::Armor(details) => domain::skin::SkinKind::Armor {
+            slot: details.kind.into(),
+            weight: weight(details.weight_class)?,
+        },
+        Kind::Back => domain::skin::SkinKind::Back,
+        Kind::Gathering(_) => return None,
+    };
+
+    Some(Skin { id, name, kind })
+}
+
+fn weapon(kind: WeaponKind) -> Option<domain::skin::WeaponKind> {
+    use domain::skin::WeaponKind as Domain;
+
+    match kind {
+        WeaponKind::Axe => Some(Domain::Axe),
+        WeaponKind::Dagger => Some(Domain::Dagger),
+        WeaponKind::Focus => Some(Domain::Focus),
+        WeaponKind::Greatsword => Some(Domain::Greatsword),
+        WeaponKind::Hammer => Some(Domain::Hammer),
+        WeaponKind::LargeBundle => None,
+        WeaponKind::Longbow => Some(Domain::Longbow),
+        WeaponKind::Mace => Some(Domain::Mace),
+        WeaponKind::Pistol => Some(Domain::Pistol),
+        WeaponKind::Rifle => Some(Domain::Rifle),
+        WeaponKind::Scepter => Some(Domain::Scepter),
+        WeaponKind::Shield => Some(Domain::Shield),
+        WeaponKind::Shortbow => Some(Domain::ShortBow),
+        WeaponKind::SmallBundle => None,
+        WeaponKind::Spear => Some(Domain::Spear),
+        WeaponKind::Speargun => Some(Domain::HarpoonGun),
+        WeaponKind::Staff => Some(Domain::Staff),
+        WeaponKind::Sword => Some(Domain::Sword),
+        WeaponKind::Torch => Some(Domain::Torch),
+        WeaponKind::Toy => None,
+        WeaponKind::ToyTwoHanded => None,
+        WeaponKind::Trident => Some(Domain::Trident),
+        WeaponKind::Warhorn => Some(Domain::Warhorn),
+    }
+}
+
+fn weight(class: WeightClass) -> Option<domain::skin::ArmorWeight> {
+    match class {
+        WeightClass::Heavy => Some(domain::skin::ArmorWeight::Heavy),
+        WeightClass::Medium => Some(domain::skin::ArmorWeight::Medium),
+        WeightClass::Light => Some(domain::skin::ArmorWeight::Light),
+        WeightClass::Clothing => None,
+    }
+}
+
+impl From<ArmorKind> for domain::skin::ArmorSlot {
+    fn from(kind: ArmorKind) -> Self {
+        match kind {
+            ArmorKind::Helm => Self::Head,
+            ArmorKind::HelmAquatic => Self::HeadAquatic,
+            ArmorKind::Shoulders => Self::Shoulder,
+            ArmorKind::Coat => Self::Chest,
+            ArmorKind::Gloves => Self::Hand,
+            ArmorKind::Leggings => Self::Leg,
+            ArmorKind::Boots => Self::Foot,
+        }
     }
 }
 
 #[derive(Deserialize, Debug)]
-pub struct Skin {
+struct ApiSkin {
     id: u32,
     name: String,
 
@@ -97,75 +169,6 @@ enum WeightClass {
     Clothing,
 }
 
-pub fn import(skin: Skin) -> Option<domain::skin::Skin> {
-    let id = SkinId(skin.id);
-    let name = domain::Name::new(&skin.name).ok()?;
-    let kind = match skin.kind {
-        Kind::Weapon(details) => domain::skin::SkinKind::Weapon(weapon(details.kind)?),
-        Kind::Armor(details) => domain::skin::SkinKind::Armor {
-            slot: details.kind.into(),
-            weight: weight(details.weight_class)?,
-        },
-        Kind::Back => domain::skin::SkinKind::Back,
-        Kind::Gathering(_) => return None,
-    };
-
-    Some(domain::skin::Skin { id, name, kind })
-}
-
-fn weapon(kind: WeaponKind) -> Option<domain::skin::WeaponKind> {
-    use domain::skin::WeaponKind as Domain;
-
-    match kind {
-        WeaponKind::Axe => Some(Domain::Axe),
-        WeaponKind::Dagger => Some(Domain::Dagger),
-        WeaponKind::Focus => Some(Domain::Focus),
-        WeaponKind::Greatsword => Some(Domain::Greatsword),
-        WeaponKind::Hammer => Some(Domain::Hammer),
-        WeaponKind::LargeBundle => None,
-        WeaponKind::Longbow => Some(Domain::Longbow),
-        WeaponKind::Mace => Some(Domain::Mace),
-        WeaponKind::Pistol => Some(Domain::Pistol),
-        WeaponKind::Rifle => Some(Domain::Rifle),
-        WeaponKind::Scepter => Some(Domain::Scepter),
-        WeaponKind::Shield => Some(Domain::Shield),
-        WeaponKind::Shortbow => Some(Domain::ShortBow),
-        WeaponKind::SmallBundle => None,
-        WeaponKind::Spear => Some(Domain::Spear),
-        WeaponKind::Speargun => Some(Domain::HarpoonGun),
-        WeaponKind::Staff => Some(Domain::Staff),
-        WeaponKind::Sword => Some(Domain::Sword),
-        WeaponKind::Torch => Some(Domain::Torch),
-        WeaponKind::Toy => None,
-        WeaponKind::ToyTwoHanded => None,
-        WeaponKind::Trident => Some(Domain::Trident),
-        WeaponKind::Warhorn => Some(Domain::Warhorn),
-    }
-}
-
-fn weight(class: WeightClass) -> Option<domain::skin::ArmorWeight> {
-    match class {
-        WeightClass::Heavy => Some(domain::skin::ArmorWeight::Heavy),
-        WeightClass::Medium => Some(domain::skin::ArmorWeight::Medium),
-        WeightClass::Light => Some(domain::skin::ArmorWeight::Light),
-        WeightClass::Clothing => None,
-    }
-}
-
-impl From<ArmorKind> for domain::skin::ArmorSlot {
-    fn from(kind: ArmorKind) -> Self {
-        match kind {
-            ArmorKind::Helm => Self::Head,
-            ArmorKind::HelmAquatic => Self::HeadAquatic,
-            ArmorKind::Shoulders => Self::Shoulder,
-            ArmorKind::Coat => Self::Chest,
-            ArmorKind::Gloves => Self::Hand,
-            ArmorKind::Leggings => Self::Leg,
-            ArmorKind::Boots => Self::Foot,
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -219,7 +222,7 @@ mod tests {
 
     #[test]
     fn reads_a_weapon_skin() {
-        let skin: Skin = serde_json::from_str(ADAMANT_GUARD_GREATSWORD).unwrap();
+        let skin: ApiSkin = serde_json::from_str(ADAMANT_GUARD_GREATSWORD).unwrap();
 
         assert_eq!(skin.id, 4308);
         assert_eq!(skin.name, "Adamant Guard Greatsword");
@@ -233,7 +236,7 @@ mod tests {
 
     #[test]
     fn reads_an_armor_skin() {
-        let skin: Skin = serde_json::from_str(DREADNOUGHT_HAUBERK).unwrap();
+        let skin: ApiSkin = serde_json::from_str(DREADNOUGHT_HAUBERK).unwrap();
 
         assert_eq!(skin.id, 359);
         assert_eq!(skin.name, "Dreadnought Hauberk");
@@ -248,7 +251,7 @@ mod tests {
 
     #[test]
     fn reads_a_back_skin() {
-        let skin: Skin = serde_json::from_str(THE_ASCENSION).unwrap();
+        let skin: ApiSkin = serde_json::from_str(THE_ASCENSION).unwrap();
 
         assert_eq!(skin.id, 6561);
         assert_eq!(skin.name, "The Ascension");
@@ -288,7 +291,7 @@ mod tests {
 
     #[test]
     fn skips_a_nameless_skin() {
-        let skin = Skin {
+        let skin = ApiSkin {
             id: 1,
             name: String::from(""),
             kind: Kind::Weapon(WeaponDetails {

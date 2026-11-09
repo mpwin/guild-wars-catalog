@@ -63,6 +63,16 @@ function ItemDetails({ item, status }: ItemDetailsProps) {
           <div className="item-description">{item.requirement}</div>
         </div>
       );
+    case 'Mini':
+      return (
+        <div className="item-details">
+          {status === 'unknown' && (
+            <div className="warning">(!) Missing permission</div>
+          )}
+          <div className="item-kind">{item.kind}</div>
+          <div>{item.name}</div>
+        </div>
+      );
     case 'Skin':
       return (
         <div className="item-details">

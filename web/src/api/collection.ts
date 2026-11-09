@@ -7,6 +7,12 @@ const Achievement = z.object({
   requirement: z.string(),
 });
 
+const Mini = z.object({
+  kind: z.literal('Mini'),
+  id: z.uint32(),
+  name: z.string(),
+});
+
 const SkinDetails = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('Weapon'),
@@ -32,6 +38,7 @@ const Skin = z.object({
 
 const CollectionItem = z.discriminatedUnion('kind', [
   Achievement,
+  Mini,
   Skin,
 ]);
 export type CollectionItem = z.infer<typeof CollectionItem>;

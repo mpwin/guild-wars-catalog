@@ -63,9 +63,11 @@ async fn items_for_collection(
         r#"
         SELECT     collection_items.kind,
                    collection_items.achievement_id,
+                   collection_items.mini_id,
                    collection_items.skin_id,
                    achievements.name AS "achievement_name?",
                    achievements.requirement AS "achievement_requirement?",
+                   minis.name AS "mini_name?",
                    skins.name AS "skin_name?",
                    skins.kind AS "skin_kind?",
                    skins.weapon_kind AS "weapon_kind?",
@@ -74,6 +76,8 @@ async fn items_for_collection(
         FROM       collection_items
         LEFT JOIN  achievements
                    ON achievements.id = collection_items.achievement_id
+        LEFT JOIN  minis
+                   ON minis.id = collection_items.mini_id
         LEFT JOIN  skins
                    ON skins.id = collection_items.skin_id
         WHERE      collection_items.collection_id = $1
@@ -95,6 +99,10 @@ async fn items_for_collection(
                     .achievement_name
                     .expect("achievement_name should be present"),
                 requirement: item.achievement_requirement.unwrap(),
+            },
+            "Mini" => CollectionItemDetails::Mini {
+                id: item.mini_id.expect("mini_id should be present"),
+                name: item.mini_name.expect("mini_name should be present"),
             },
             "Skin" => CollectionItemDetails::Skin {
                 id: item.skin_id.expect("skin_id should be present"),
@@ -200,6 +208,10 @@ pub enum CollectionItemDetails {
         id: i64,
         name: String,
         requirement: String,
+    },
+    Mini {
+        id: i64,
+        name: String,
     },
     Skin {
         id: i64,

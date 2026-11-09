@@ -23,9 +23,10 @@ pub(crate) async fn get_account(
 ) -> Result<Json<Account>, AccountError> {
     let key = ApiKey::new(bearer.token())?;
     let permissions = gw2api_client.token_info(&key).await?;
-    let (name, achievements, skins) = tokio::try_join!(
+    let (name, achievements, minis, skins) = tokio::try_join!(
         gw2api_client.account_name(&key),
         achievement_unlocks(&gw2api_client, &key, &permissions),
+        mini_unlocks(&gw2api_client, &key, &permissions),
         skin_unlocks(&gw2api_client, &key, &permissions),
     )?;
 
@@ -33,6 +34,7 @@ pub(crate) async fn get_account(
         name,
         unlocks: Unlocks {
             achievements,
+            minis,
             skins,
         },
     }))
@@ -50,6 +52,23 @@ async fn achievement_unlocks(
     }
 
     let ids = client.account_achievements(key).await?;
+    Ok(UnlockedIds::Available {
+        ids: ids.into_iter().map(|id| id.0).collect(),
+    })
+}
+
+async fn mini_unlocks(
+    client: &Client,
+    key: &ApiKey,
+    permissions: &[Permission],
+) -> Result<UnlockedIds, AuthenticationError> {
+    if !permissions.contains(&Permission::Unlocks) {
+        return Ok(UnlockedIds::MissingPermission {
+            permission: Permission::Unlocks,
+        });
+    }
+
+    let ids = client.account_minis(key).await?;
     Ok(UnlockedIds::Available {
         ids: ids.into_iter().map(|id| id.0).collect(),
     })
@@ -81,6 +100,7 @@ pub(crate) struct Account {
 #[derive(Serialize)]
 pub(crate) struct Unlocks {
     achievements: UnlockedIds,
+    minis: UnlockedIds,
     skins: UnlockedIds,
 }
 

@@ -16,6 +16,7 @@ export type UnlockedIds = z.infer<typeof UnlockedIds>;
 
 export const Unlocks = z.object({
   achievements: UnlockedIds,
+  minis: UnlockedIds,
   skins: UnlockedIds,
 });
 export type Unlocks = z.infer<typeof Unlocks>;

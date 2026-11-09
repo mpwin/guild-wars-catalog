@@ -40,6 +40,8 @@ function unlockedIdsFor(item: CollectionItem, unlocks: Unlocks): UnlockedIds {
   switch (item.kind) {
     case 'Achievement':
       return unlocks.achievements;
+    case 'Mini':
+      return unlocks.minis;
     case 'Skin':
       return unlocks.skins;
   }

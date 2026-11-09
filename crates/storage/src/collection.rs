@@ -169,13 +169,14 @@ async fn save_items(
     for (position, item) in items.iter().enumerate() {
         sqlx::query!(
             r#"
-            INSERT INTO collection_items (collection_id, position, kind, achievement_id, skin_id)
-            VALUES ($1, $2, $3, $4, $5)
+            INSERT INTO collection_items (collection_id, position, kind, achievement_id, mini_id, skin_id)
+            VALUES ($1, $2, $3, $4, $5, $6)
             "#,
             collection_id,
             position as i32,
             item_kind(item),
             achievement_id(item),
+            mini_id(item),
             skin_id(item),
         )
         .execute(&mut *connection)
@@ -257,6 +258,14 @@ fn item_kind(item: &CollectionItem) -> &'static str {
 
 fn achievement_id(item: &CollectionItem) -> Option<i64> {
     if let CollectionItem::Achievement(id) = item {
+        Some(id.0 as i64)
+    } else {
+        None
+    }
+}
+
+fn mini_id(item: &CollectionItem) -> Option<i64> {
+    if let CollectionItem::Mini(id) = item {
         Some(id.0 as i64)
     } else {
         None

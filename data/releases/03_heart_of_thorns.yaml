@@ -132,6 +132,11 @@ maps:
           - !skin 6378 # Light  | Leggings
           - !skin 6387 # Light  | Boots
 
+      - name: Itzel Mastery Vendor
+        group: 3
+        items:
+          - !mini 358 # Mini Itzel Bladedancer
+
   - name: Auric Basin
     slug: auric-basin
     collections:
@@ -231,6 +236,11 @@ maps:
           - !skin 6258 # Torch
           - !skin 6502 # Warhorn
 
+      - name: Exalted Mastery Vendor
+        group: 3
+        items:
+          - !mini 346 # Mini Exalted Sage
+
   - name: Tangled Depths
     slug: tangled-depths
     collections:
@@ -329,6 +339,11 @@ maps:
           - !skin 6212 # Torch
           - !skin 6201 # Warhorn
 
+      - name: Nuhoch Mastery Vendor
+        group: 3
+        items:
+          - !mini 367 # Mini Nuhoch
+
   - name: Dragon's Stand
     slug: dragons-stand
     collections:
@@ -421,3 +436,8 @@ maps:
           - !skin 6308 # Light  | Gloves
           - !skin 6436 # Light  | Leggings
           - !skin 6315 # Light  | Boots
+
+      - name: Crystalline Ore Vendor
+        group: 3
+        items:
+          - !mini 343 # Mini Blademaster Diarmid

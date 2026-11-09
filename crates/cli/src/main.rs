@@ -23,6 +23,7 @@ enum Command {
 #[derive(Subcommand)]
 enum Target {
     Achievements,
+    Minis,
     Skins,
 }
 
@@ -40,6 +41,10 @@ async fn main() -> anyhow::Result<()> {
             Target::Achievements => {
                 let saved = fetch::achievements(&client, &db).await?;
                 println!("Achievements saved: {}", saved.0);
+            }
+            Target::Minis => {
+                let saved = fetch::minis(&client, &db).await?;
+                println!("Minis saved: {}", saved.0);
             }
             Target::Skins => {
                 let saved = fetch::skins(&client, &db).await?;

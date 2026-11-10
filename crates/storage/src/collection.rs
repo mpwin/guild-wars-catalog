@@ -64,10 +64,12 @@ async fn items_for_collection(
         SELECT     collection_items.kind,
                    collection_items.achievement_id,
                    collection_items.mini_id,
+                   collection_items.recipe_id,
                    collection_items.skin_id,
                    achievements.name AS "achievement_name?",
                    achievements.requirement AS "achievement_requirement?",
                    minis.name AS "mini_name?",
+                   recipes.name AS "recipe_name?",
                    skins.name AS "skin_name?",
                    skins.kind AS "skin_kind?",
                    skins.weapon_kind AS "weapon_kind?",
@@ -78,6 +80,8 @@ async fn items_for_collection(
                    ON achievements.id = collection_items.achievement_id
         LEFT JOIN  minis
                    ON minis.id = collection_items.mini_id
+        LEFT JOIN  recipes
+                   ON recipes.id = collection_items.recipe_id
         LEFT JOIN  skins
                    ON skins.id = collection_items.skin_id
         WHERE      collection_items.collection_id = $1
@@ -103,6 +107,10 @@ async fn items_for_collection(
             "Mini" => CollectionItemDetails::Mini {
                 id: item.mini_id.expect("mini_id should be present"),
                 name: item.mini_name.expect("mini_name should be present"),
+            },
+            "Recipe" => CollectionItemDetails::Recipe {
+                id: item.recipe_id.expect("recipe_id should be present"),
+                name: item.recipe_name.expect("recipe_name should be present"),
             },
             "Skin" => CollectionItemDetails::Skin {
                 id: item.skin_id.expect("skin_id should be present"),
@@ -177,14 +185,15 @@ async fn save_items(
     for (position, item) in items.iter().enumerate() {
         sqlx::query!(
             r#"
-            INSERT INTO collection_items (collection_id, position, kind, achievement_id, mini_id, skin_id)
-            VALUES ($1, $2, $3, $4, $5, $6)
+            INSERT INTO collection_items (collection_id, position, kind, achievement_id, mini_id, recipe_id, skin_id)
+            VALUES ($1, $2, $3, $4, $5, $6, $7)
             "#,
             collection_id,
             position as i32,
             item_kind(item),
             achievement_id(item),
             mini_id(item),
+            recipe_id(item),
             skin_id(item),
         )
         .execute(&mut *connection)
@@ -210,6 +219,10 @@ pub enum CollectionItemDetails {
         requirement: String,
     },
     Mini {
+        id: i64,
+        name: String,
+    },
+    Recipe {
         id: i64,
         name: String,
     },
@@ -264,6 +277,7 @@ fn item_kind(item: &CollectionItem) -> &'static str {
     match item {
         CollectionItem::Achievement(_) => "Achievement",
         CollectionItem::Mini(_) => "Mini",
+        CollectionItem::Recipe(_) => "Recipe",
         CollectionItem::Skin(_) => "Skin",
     }
 }
@@ -278,6 +292,14 @@ fn achievement_id(item: &CollectionItem) -> Option<i64> {
 
 fn mini_id(item: &CollectionItem) -> Option<i64> {
     if let CollectionItem::Mini(id) = item {
+        Some(id.0 as i64)
+    } else {
+        None
+    }
+}
+
+fn recipe_id(item: &CollectionItem) -> Option<i64> {
+    if let CollectionItem::Recipe(id) = item {
         Some(id.0 as i64)
     } else {
         None

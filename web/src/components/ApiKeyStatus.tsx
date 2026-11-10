@@ -44,13 +44,16 @@ function accountStatus(accountQuery: UseQueryResult<Account>) {
 
 function accountWarnings(account: Account, isRefetchError: boolean): string[] {
   const warnings: string[] = [];
-  const { achievements, minis, skins } = account.unlocks;
+  const { achievements, minis, recipes, skins } = account.unlocks;
 
   if (achievements.status === 'MissingPermission') {
     warnings.push(`Missing permission: ${achievements.permission}\n(achievements)`);
   }
   if (minis.status === 'MissingPermission') {
     warnings.push(`Missing permission: ${minis.permission}\n(minis)`);
+  }
+  if (recipes.status === 'MissingPermission') {
+    warnings.push(`Missing permission: ${recipes.permission}\n(recipes)`);
   }
   if (skins.status === 'MissingPermission') {
     warnings.push(`Missing permission: ${skins.permission}\n(skins)`);

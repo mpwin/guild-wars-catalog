@@ -24,6 +24,7 @@ enum Command {
 enum Target {
     Achievements,
     Minis,
+    Recipes,
     Skins,
 }
 
@@ -45,6 +46,10 @@ async fn main() -> anyhow::Result<()> {
             Target::Minis => {
                 let saved = fetch::minis(&client, &db).await?;
                 println!("Minis saved: {}", saved.0);
+            }
+            Target::Recipes => {
+                let saved = fetch::recipes(&client, &db).await?;
+                println!("Recipes saved: {}", saved.0);
             }
             Target::Skins => {
                 let saved = fetch::skins(&client, &db).await?;

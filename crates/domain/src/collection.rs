@@ -1,4 +1,4 @@
-use crate::{Name, achievement::AchievementId, mini::MiniId, skin::SkinId};
+use crate::{Name, achievement::AchievementId, mini::MiniId, recipe::RecipeId, skin::SkinId};
 
 pub struct Collection {
     pub name: Name,
@@ -9,5 +9,6 @@ pub struct Collection {
 pub enum CollectionItem {
     Achievement(AchievementId),
     Mini(MiniId),
+    Recipe(RecipeId),
     Skin(SkinId),
 }

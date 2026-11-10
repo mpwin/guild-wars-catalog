@@ -32,6 +32,12 @@ CREATE TABLE minis (
     name TEXT   NOT NULL
 );
 
+CREATE TABLE recipes (
+    PRIMARY KEY (id),
+    id   BIGINT NOT NULL,
+    name TEXT   NOT NULL
+);
+
 CREATE TABLE skins (
     PRIMARY KEY (id),
     id           BIGINT NOT NULL,
@@ -83,14 +89,16 @@ CREATE TABLE collection_items (
     position        INTEGER NOT NULL,
     kind            TEXT    NOT NULL,
                     CONSTRAINT kind_valid
-                    CHECK(kind IN ('Achievement', 'Mini', 'Skin')),
+                    CHECK(kind IN ('Achievement', 'Mini', 'Recipe', 'Skin')),
     achievement_id  BIGINT REFERENCES achievements (id),
     mini_id         BIGINT REFERENCES minis (id),
+    recipe_id       BIGINT REFERENCES recipes (id),
     skin_id         BIGINT REFERENCES skins (id),
                     CONSTRAINT kind_details_match
                     CHECK(CASE kind
                           WHEN 'Achievement' THEN achievement_id IS NOT NULL
                           WHEN 'Mini'        THEN mini_id        IS NOT NULL
+                          WHEN 'Recipe'      THEN recipe_id      IS NOT NULL
                           WHEN 'Skin'        THEN skin_id        IS NOT NULL
                           END)
 );

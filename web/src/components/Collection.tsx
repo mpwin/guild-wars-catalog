@@ -42,6 +42,8 @@ function unlockedIdsFor(item: CollectionItem, unlocks: Unlocks): UnlockedIds {
       return unlocks.achievements;
     case 'Mini':
       return unlocks.minis;
+    case 'Recipe':
+      return unlocks.recipes;
     case 'Skin':
       return unlocks.skins;
   }
@@ -66,6 +68,16 @@ function ItemDetails({ item, status }: ItemDetailsProps) {
         </div>
       );
     case 'Mini':
+      return (
+        <div className="item-details">
+          {status === 'unknown' && (
+            <div className="warning">(!) Missing permission</div>
+          )}
+          <div className="item-kind">{item.kind}</div>
+          <div>{item.name}</div>
+        </div>
+      );
+    case 'Recipe':
       return (
         <div className="item-details">
           {status === 'unknown' && (

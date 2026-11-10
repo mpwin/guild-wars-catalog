@@ -5,4 +5,5 @@ pub mod release;
 mod achievement;
 mod collection;
 mod mini;
+mod recipe;
 mod skin;

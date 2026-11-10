@@ -1,5 +1,6 @@
 use domain::{
-    Name, achievement::AchievementId, collection::CollectionItem, mini::MiniId, skin::SkinId,
+    Name, achievement::AchievementId, collection::CollectionItem, mini::MiniId, recipe::RecipeId,
+    skin::SkinId,
 };
 use serde::Deserialize;
 
@@ -18,6 +19,8 @@ pub enum Item {
     Achievement(u32),
     #[serde(rename = "mini")]
     Mini(u32),
+    #[serde(rename = "recp")]
+    Recipe(u32),
     #[serde(rename = "skin")]
     Skin(u32),
 }
@@ -40,6 +43,7 @@ impl From<&Item> for CollectionItem {
         match item {
             Item::Achievement(id) => Self::Achievement(AchievementId(*id)),
             Item::Mini(id) => Self::Mini(MiniId(*id)),
+            Item::Recipe(id) => Self::Recipe(RecipeId(*id)),
             Item::Skin(id) => Self::Skin(SkinId(*id)),
         }
     }

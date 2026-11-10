@@ -135,7 +135,8 @@ maps:
       - name: Itzel Mastery Vendor
         group: 3
         items:
-          - !mini 358 # Mini Itzel Bladedancer
+          - !mini 358   # Mini Itzel Bladedancer
+          - !recp 10088 # Minstrel's Intricate Gossamer Insignia
 
   - name: Auric Basin
     slug: auric-basin

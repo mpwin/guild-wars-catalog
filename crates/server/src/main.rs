@@ -7,6 +7,7 @@ use std::sync::Arc;
 use axum::{Router, extract::FromRef, routing::get};
 use gw2api::client::Client;
 use storage::db::Db;
+use tower_http::services::{ServeDir, ServeFile};
 
 use crate::account::get_account;
 use crate::map::get_map;
@@ -33,6 +34,9 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/maps/{slug}", get(get_map))
         .route("/api/releases", get(list_releases))
         .route("/api/releases/{slug}", get(get_release))
+        .fallback_service(
+            ServeDir::new("web/dist").fallback(ServeFile::new("web/dist/index.html")),
+        )
         .with_state(state);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;

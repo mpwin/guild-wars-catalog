@@ -2,6 +2,27 @@ release:
   name: Heart of Thorns
   slug: heart-of-thorns
   collections:
+    - name: "Machined Weapons Rare Collection"
+      group: 1
+      items:
+        - !achv 2582 # Machined Weapons
+
+        - !skin 6169 # Machined Axe
+        - !skin 6395 # Machined Dagger
+        - !skin 6472 # Machined Focus
+        - !skin 6346 # Machined Greatsword
+        - !skin 6335 # Machined Hammer
+        - !skin 6442 # Machined Longbow
+        - !skin 6410 # Machined Mace
+        - !skin 6362 # Machined Pistol
+        - !skin 6349 # Machined Rifle
+        - !skin 6210 # Machined Scepter
+        - !skin 6257 # Machined Shield
+        - !skin 6301 # Machined Short Bow
+        - !skin 6475 # Machined Staff
+        - !skin 6158 # Machined Sword
+        - !skin 6347 # Machined Torch
+        - !skin 6401 # Machined Warhorn
 
 maps:
   - name: Verdant Brink

@@ -2,8 +2,55 @@ release:
   name: Heart of Thorns
   slug: heart-of-thorns
   collections:
-    - name: "Machined Weapons Rare Collection"
+    - name: "Legendary Weapons"
       group: 1
+      items:
+        - !skin 6506 # Astralaria
+        - !skin 6717 # Chuka and Champawat
+        - !skin 8051 # Claw of the Khan-Ur
+        - !skin 6966 # Eureka
+        - !skin 8748 # Exordium
+        - !skin 7206 # Flames of War
+        - !skin 6276 # HOPE
+        - !skin 6466 # Nevermore
+        - !skin 8576 # Pharus
+        - !skin 7337 # Sharur
+        - !skin 7024 # Shooshadoo
+        - !skin 7907 # The Binding of Ipos
+        - !skin 7078 # The HMS Divinity
+        - !skin 7300 # The Shining Blade
+        - !skin 8145 # Verdarach
+        - !skin 8389 # Xiuquatl
+
+    - name: "Specialization Achievements"
+      group: 1
+      items:
+        - !achv 2163 # Adept Berserker
+        - !achv 2400 # Adept Chronomancer
+        - !achv 2272 # Adept Daredevil
+        - !achv 2514 # Adept Dragonhunter
+        - !achv 2638 # Adept Druid
+        - !achv 2485 # Adept Herald
+        - !achv 2182 # Adept Reaper
+        - !achv 2487 # Adept Scrapper
+        - !achv 2547 # Adept Tempest
+        - !achv 2471 # Master Berserker
+        - !achv 2395 # Master Chronomancer
+        - !achv 2385 # Master Daredevil
+        - !achv 2384 # Master Dragonhunter
+        - !achv 2593 # Master Druid
+        - !achv 2455 # Master Herald
+        - !achv 2645 # Master Reaper
+        - !achv 2353 # Master Scrapper
+        - !achv 2448 # Master Tempest
+        - !achv 2470 # Revenant: Corruption
+        - !achv 2486 # Revenant: Devastation
+        - !achv 2274 # Revenant: Invocation
+        - !achv 2644 # Revanant: Retribution
+        - !achv 2179 # Revanant: Salvation
+
+    - name: "Machined Weapons Rare Collection"
+      group: 2
       items:
         - !achv 2582 # Machined Weapons
 

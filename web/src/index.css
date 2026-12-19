@@ -5,7 +5,7 @@
 }
 
 :root {
-  /* Gruvbox Material */
+  /* Gruvbox Material Hard Dark */
   --background: rgb(29, 32, 33);
   --foreground: rgb(212, 190, 152);
 
@@ -16,6 +16,10 @@
   --purple:     rgb(211, 134, 155);
   --red:        rgb(234, 105, 98);
   --yellow:     rgb(216, 166, 87);
+
+  --bg-green:   rgb(51, 62, 52);
+  --bg-grey:    rgb(40, 40, 40);
+  --bg-red:     rgb(68, 46, 45);
 }
 
 html {

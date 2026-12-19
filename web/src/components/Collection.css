@@ -1,10 +1,11 @@
 .collection {
   border: 2px solid var(--grey);
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 0;
 
   h3 {
     color: var(--purple);
     margin-bottom: 0.5rem;
+    padding: 0 1.25rem;
   }
 
   ul {
@@ -14,13 +15,28 @@
   }
 
   li {
-    padding-left: 4ch;
+    cursor: default;
+    padding: 0 1.25rem;
+
+    /* Hanging indent. */
+    padding-left: calc(1.25rem + 4ch);
     text-indent: -4ch;
   }
 
-  li.locked   { color: var(--grey); }
-  li.unlocked { color: var(--green); }
-  li.unknown  { color: var(--red); }
+  li.locked {
+    color: var(--red);
+    &:hover { background: var(--bg-red); }
+  }
+
+  li.unlocked {
+    color: var(--green);
+    &:hover { background: var(--bg-green); }
+  }
+
+  li.unknown {
+    color: var(--grey);
+    &:hover { background: var(--bg-grey); }
+  }
 
   .item-details {
     display: flex;

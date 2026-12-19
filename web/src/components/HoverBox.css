@@ -10,7 +10,7 @@
     position-area: left;
     position-try-fallbacks: flip-inline;
 
-    background: rgb(40, 40, 40);
+    background: var(--bg-grey);
     border: 2px solid var(--grey);
     margin-right: 1ch;
     max-width: 40ch;
